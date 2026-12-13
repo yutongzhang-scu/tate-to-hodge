@@ -9,7 +9,7 @@ Under the arithmetic hypotheses of the paper, the Tate conjecture at 2 over numb
 $$
 \mathrm{CH}^p(Y)\otimes_{\mathbb{Z}}\mathbb{Q}_2
 \longrightarrow
-H^{2p}_{\mathrm{\acute{e}t}}(Y_{\overline{E}},\mathbb{Q}_2(p))^{\operatorname{Gal}(\overline{E}/E)}
+H^{2p}_{\mathrm{\acute{e}t}}(Y_{\overline{E}},\mathbb{Q}_2(p))^{\mathrm{Gal}(\overline{E}/E)}
 $$
 
 is surjective. Then for every smooth projective variety $X$ over $\mathbb{C}$, the Betti cycle class map
