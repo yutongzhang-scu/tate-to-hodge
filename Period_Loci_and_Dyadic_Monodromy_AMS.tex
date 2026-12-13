@@ -1,0 +1,1425 @@
+% Standalone source. Compile twice with pdfLaTeX.
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,microtype}
+\usepackage[hidelinks,pdfencoding=auto,
+  pdftitle={Period loci, Hodge classes and dyadic monodromy},
+  pdfsubject={A conditional comparison of the Tate and Hodge conjectures},
+  pdfauthor={Yutong Zhang and Yaoran Yang}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\dR}{\mathrm{dR}}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\MT}{MT}
+\numberwithin{equation}{section}
+\newcommand{\papersubtitle}{A conditional comparison of the Tate and Hodge conjectures}
+\title[Period loci and dyadic monodromy]{Period loci, Hodge classes\\
+  and dyadic monodromy\\[5pt]\normalfont\small\papersubtitle}
+\author{Yutong Zhang}
+\author{Yaoran Yang}
+\address{School of Mathematics, Sichuan University, Chengdu, China}
+\date{December 13, 2026}
+\begin{document}
+
+\begin{abstract}
+Fix a codimension $p$. Under the arithmetic hypotheses
+\textup{(A1)--(A2)}, surjectivity of the $2$-adic cycle class map
+onto Galois invariants in codimension $p$ for all smooth projective
+varieties over number fields implies the rational Hodge conjecture
+in codimension $p$ over $\C$. Under the same hypotheses we prove
+that the projected Hodge loci
+of smooth projective families over $\overline{\Q}$ are defined over
+$\overline{\Q}$ and that the $2$-adic realization of a rational
+Hodge class on a smooth projective variety over a number field
+has finite Galois orbit after the corresponding Tate twist.
+Under the additional hypothesis \textup{(A3)}, we identify the
+$\overline{\Q}$-Zariski locus of the comparison isomorphism of a compatibly
+presented geometric system over a number field with its orbit
+under the connected $2$-adic monodromy group in its rational form.
+We obtain descent for the corresponding loci of Hodge classes in
+the de Rham bundle. In all codimensions together, the cycle class
+surjectivity above is then equivalent to the rational Hodge
+conjecture over $\C$ together with a period dimension formula.
+\end{abstract}
+\maketitle
+
+\section{Two comparison problems}
+
+Write $k=\overline{\Q}\subset\C$. Fix a codimension $p$.
+For a number field $E\subset\C$ and a smooth projective
+$Y/E$, consider surjectivity of
+\begin{equation}\label{cycle2}
+ \mathrm{CH}^p(Y)\otimes_{\Z}\Q_2
+ \longrightarrow
+ H^{2p}_{\mathrm{\acute et}}(Y_{\overline E},\Q_2(p))
+ ^{\operatorname{Gal}(\overline E/E)} .
+\end{equation}
+Surjectivity of \eqref{cycle2} is the cycle class form of the
+Tate conjecture at $2$ in codimension $p$.
+
+\begin{theorem}\label{thm:mainH}
+Under \textup{(A1)--(A2)} below, surjectivity of \eqref{cycle2}
+for every such $E,Y$ in codimension $p$ implies that every
+rational Hodge class of codimension $p$ on any smooth projective
+complex variety is algebraic.
+\end{theorem}
+
+Given a smooth projective $X/\C$ and a rational Hodge class
+$v$ on $X$, we construct a morphism
+$i:X\to Y_\C$ and a rational Hodge class $w$ on $Y_\C$ of the
+same codimension with $v=i^*w$, where $Y$ is smooth and projective
+over a number field. The dimension of $Y$ may exceed that of $X$.
+The construction uses descent of projected Hodge loci, the
+geometric case on the base of \cite[Conjecture~1.5(a)]{KOU},
+and the invariant cycle argument of Voisin \cite{Voisin} for the
+question of Maillot and Soul\'e. We show that the $2$-adic
+realization of $w$ is fixed over a finite extension. Surjectivity of
+\eqref{cycle2} over this extension gives the result
+(Corollary~\ref{cor:HLTate}).
+
+Let $C$ denote the Betti-to-de Rham comparison isomorphism.
+Theorem~\ref{orbit} identifies the complexification of its
+$k$-Zariski locus with $C J_\C$, where $J$ is the rational form
+of the identity component of the $2$-adic algebraic monodromy group.
+One inclusion follows from \cite[Theorem~7.3]{Mon}. For the reverse
+inclusion we prove that the de Rham image of an arithmetically
+stable rational hyperplane is defined over $k$. We compare two
+filtrations on the same quotient at two sets of conjugate points
+approaching a common limit at different rates. Subtraction cancels
+the contribution of the Hodge filtration.
+Corollary~\ref{dRBcycle} identifies the potentially invariant
+$2$-adic classes with the scalar extension of the de Rham--Betti
+classes. The equivalence in Theorem~\ref{equiv} also uses the
+dimension of the period locus.
+
+We take the results of \cite{Mon} listed in
+Section~\ref{sec:compare} as hypotheses. The general comparison
+and monodromy theorems used here lie outside the scope of the
+formal statements listed in \cite{Scope}.
+
+\section{Arithmetic inputs}\label{sec:compare}
+
+
+We write $K$ for the scale denoted by $k$ in \cite[Section~4]{Mon}.
+A subpower bound is a bound of the form $K^{o(1)}$. A rational vector
+or matrix is small if the numerators and denominators of its entries
+in lowest terms have subpower bounds. A rational subspace has
+subpower height if it has a small basis in lattice coordinates.
+A packet is a set of complex embeddings of
+one number field. Its mass is its cardinality divided by the
+absolute degree of that field. We say that a polynomial in a fixed number of variables
+has low bit size if its degree, number of coefficients, absolute
+logarithmic coefficient heights and the degree of a common coefficient
+field are subpower. For instance, the integer $K$ has low bit size
+but is not small.
+
+Let $W/k$ be smooth, affine and irreducible, with a point $x\in W(\C)$
+generic over $k$. Fix a regular function $f$ transcendental at $x$
+and include it in a closed affine embedding. A marking identifies the
+Betti fibers locally on a simply connected neighborhood of $x$.
+We use the following hypotheses from \cite{Mon}. In each application
+the common spreading for the prescribed comparisons is fixed before
+the arithmetic image is formed.
+\begin{enumerate}
+\item[(A1)] In the construction of \cite[Section~4, Lemmas~4.1
+and~4.2]{Mon} there is a sequence of integer scales $K\to\infty$.
+At each scale there is a smooth geometrically integral component
+$Z/E$ over a number field, both depending on $K$, with a map
+$b:Z_k\to W$ and an analytic sheet $S\subset Z(\C)$ on which
+$f\circ b$ is submersive and
+\[
+ \sup_{p\in S}\|b(p)-x\|=o(e^{-cK})\qquad(c>0).
+\]
+There is a fixed $\gamma<1$ such that for any sequence of
+polynomials of low bit size in the affine coordinates of $W$,
+every nonzero value on $S$ has modulus at least $e^{-K^\gamma}$
+for all sufficiently large $K$. The same bound holds for the
+nonzero roots in the last variable of the polynomials on the
+base polydisk of \cite[Lemma~4.1]{Mon}.
+A further fixed spreading consists of shrinking $W$, enlarging
+the fixed field of definition and taking a finite \'etale cover
+with a chosen lift of $x$. Use the geometric component containing
+the lifted sheet, adjoining its field of definition as in
+\cite[Section~4.2]{Mon}. Its arithmetic fundamental group gives
+the arithmetic image. The coarse sheet and a path joining the
+two sheets lift in the same local marking.
+
+For a connected finite \'etale marking cover of degree $D'$,
+the return estimate gives a single closed point and a packet of
+embeddings over the chosen base embedding for each prescribed
+lift of $S$. Write $H$ for the height of its image on the fixed
+spread and $\delta$ for the least of the absolute packet masses. Then
+$(1+H+\log K)/\delta\le D'K^{\alpha_0}$ for a fixed
+$0<\alpha_0<1$. Enlarging the field of the point uses all lifts
+of the embeddings.
+\item[(A2)] Assume \cite[Theorems~5.2, 5.5, 6.1 and
+Proposition~7.1]{Mon} in their stated settings. For the orbit
+estimate on a lattice $\Lambda$, the Hodge case of
+\cite[Theorem~5.5]{Mon} must apply on the chosen spread to a
+Tate twist of its dual with nonnegative Hodge indices.
+For any small integral vector in $\Lambda$, the $\Q_2$-span of
+its arithmetic translates then has a small rational basis.
+Their $\Z_2$-span has subpower index in its saturation in
+$\Lambda\otimes\Z_2$. We use the size, stability, functoriality
+and residue formulas of Theorem~5.2 and the simultaneous
+comparison of Theorem~5.5 for a finite list of measurements,
+including quotients of the underlying finite groups.
+\item[(A3)] For the period statements we also assume the
+one-variable approximation estimates of
+\cite[Section~2, in particular Proposition~2.1(ii) and
+Lemmas~2.4--2.6]{Mon}, the fixed orbit bound with rational
+descent of \cite[Theorem~7.3]{Mon}, and the product decomposition
+and restriction rules in \cite[Lemma~9.1 and Section~9.2]{Mon}.
+These are used in Sections~\ref{sec:diff}--\ref{sec:equiv}.
+\end{enumerate}
+
+A \emph{compatible presentation} in the sense of
+\cite[Section~8.1]{Mon} is a subquotient of a finite direct sum
+of tensor products of Tate objects and cohomology of smooth
+quasi-projective varieties or pairs $(Z,D)$ with $D$ a smooth,
+possibly disconnected divisor on a smooth quasi-projective $Z$. On a common spread the subobjects
+are rational subvariations of mixed Hodge structure, horizontal
+algebraic de Rham subbundles with the induced filtration, and
+arithmetic $2$-adic local subsystems identified by comparison.
+The auxiliary decreasing filtration $F$ is algebraic on the
+de Rham bundle and satisfies Griffiths transversality
+$\nabla F^j\subset F^{j-1}\otimes\Omega^1$. Arithmetic transport
+acts on the finite group maps used to measure $F$.
+In \cite[Theorem~5.5]{Mon} the fixed field contains $\sqrt{-1}$.
+The packets extend its chosen embedding, and the images of the
+algebraic points converge uniformly to the chosen lift of the
+generic point. For $0<\alpha<1$ the required height and exponent
+conditions are
+\[
+  1+H+\log K\le\delta K^\alpha,\qquad
+  \max\{7/10,(1+\alpha)/2\}<\beta_-<\beta_+<1 .
+\]
+In the terminology of \cite[Section~5.1]{Mon}, a band of $m$
+binary digits for a lattice $\Lambda$ uses the group
+$(\Lambda/2^m\Lambda)^{\oplus 2}$, corresponding to the real
+and imaginary coordinates. Digit $j$ has position
+$j\log(2)/\log K$. A measurement is the limiting size of a
+state obtained by finitely many of the operations of that section.
+Under grading by a subgroup, the size of a state is the sum
+of the sizes of its subgroup and quotient residues. We write $f_!$ for
+pushforward along a group homomorphism
+$f$. It preserves order and joins and is the quotient residue
+when $f$ is surjective.
+
+We take limits along a fixed nonprincipal ultrafilter on the
+sequence of scales under consideration, passing first to the
+subsequence in question in a proof by contradiction. The list
+of measurements and the number of operations are bounded
+independently of $K$, as are the band endpoints and the number
+of packets. The group maps may depend on $K$. They are prescribed
+before the embeddings are selected and transported to each
+embedding through the finite \'etale fibers.
+Theorem~5.5 of \cite{Mon} gives one embedding per packet, a
+common sequence of exponents $\beta$ tending to a generic point
+of $(\beta_-,\beta_+)$, and a grid at each selected embedding.
+The limit of each prescribed measurement is the same in all packets.
+
+\section{Hodge loci on the base}\label{sec:HL}
+
+We use \textup{(A1)--(A2)} with $k=\overline{\Q}\subset\C$.
+Let $T/k$ be smooth and quasi-projective. Consider a polarizable
+integral variation $U$ of pure weight zero coming from smooth
+projective families over $T$, allowing Tate twists, direct sums,
+duals and tensor products. We discard torsion in integral
+cohomology. We may also use subquotients with the compatible
+realizations of \cite[Section~8.1]{Mon} and algebraic Hodge filtration
+over $k$. In particular we have the variation dual to
+$R^{2p}f_*\Q(p)$ for a smooth projective family $f$.
+
+On a simply connected analytic chart about $x\in T(\C)$ choose
+a nonzero flat section $e$ of the dual integral local system.
+In a Betti marking we regard $e$ as a row and write $G$ for
+the Hodge filtration of $U$. The local Hodge locus of $e$ is
+\[
+             L(e)=\{z:e(G_z^1)=0\}.
+\]
+Indeed $e$ is real and the dual has weight zero, so this condition
+is equivalent to $e$ having type $(0,0)$. Clearing denominators
+allows any rational row. A finite collection of rows can be treated
+as one row on a direct sum.
+
+\begin{theorem}\label{thm:HL}
+Assume \textup{(A1)--(A2)}. Every irreducible component of a
+Hodge locus of the above variations, projected to the base $T$,
+is defined over $k$. In particular, an isolated point of $L(e)$
+belongs to $T(k)$.
+\end{theorem}
+
+For the assertion on the base we may work with the ambient
+pure geometric variation. Indeed, for a subquotient $P/P_0$
+of a polarizable pure variation $A$, a flat polarization
+identifies $P/P_0$ with $P\cap P_0^\perp$. Its restriction to
+each subvariation is nondegenerate. Extend the row by zero on
+the orthogonal complement of this summand in $A$ and clear
+denominators. The local Hodge locus is unchanged, also on every
+smooth slice. Relative Poincar\'e duality realizes duals by
+Tate twists of cohomology, componentwise in each relative
+dimension. Thus the geometric presentations used below pull
+back to the required bases.
+
+\subsection{A lower bound without a Hodge substructure}
+
+Fix a sufficiently large band $[-R,R]$ and use one grid within
+each packet. For a lattice $V$ of weight zero write $X=L(V,F;G)$
+for the state of \cite[Theorem~5.2]{Mon}. Its active filtration
+$F$ is the auxiliary filtration in Betti coordinates and its
+dormant filtration $G$ is the Hodge filtration in the comparison
+theorem. The size formula itself holds for arbitrary exhaustive
+separated decreasing filtrations in the fixed range. With
+$h(F)=\sum_j j\dim\operatorname{gr}^j_F$, it reads
+\begin{equation}\label{eq:HLsize}
+ \operatorname{size} X=2R\dim V+2\eta h(F)+2(1-\eta)h(G),
+ \qquad 0<\eta_0\le\eta\le1 .
+\end{equation}
+Here $\eta$ is the active length of the grid and $\eta_0$ depends
+only on $\beta_+$. For varying filtrations we take the indicated
+limits. A small integral map $f$ preserving both filtrations
+induces an arrow $X\to Y$, that is, $f_!X\le Y$.
+Taking $f$ to be the identity gives monotonicity in each filtration.
+The quotient state is computed by the image filtrations when
+the rational kernel has subpower height and each filtration admits
+a simultaneous frame with the kernel satisfying
+\cite[Theorem~5.2(4)]{Mon}. The two frames may differ.
+In weight zero, bounded matrices and inverses suffice.
+
+\begin{lemma}\label{lem:HLlower}
+Let $V$ be a fixed lattice, $G$ a fixed pure Hodge filtration
+of weight zero on it, and $e\in V^\vee$ a nonzero integral row.
+Take the two-step filtration
+\[
+       F^0=V_\C,\qquad F^1=\ker e_\C,\qquad F^2=0.
+\]
+Let $B_K\subset\ker e_\Q$ be rational subspaces of subpower
+height and codimension $q$ in $V_\Q$, with real limit $B$ in
+the Grassmannian. Write $\pi_K$ for the quotient by $B_K$,
+using the saturated lattice. Then
+\[
+ \operatorname{size}\big((\pi_K)_!L(V,F;G)\big)
+                       \ \ge\ 2Rq+2\eta_0(q-1).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Q_\infty=V_\R/B$ and let $D$ be the image filtration of
+$G$ on $Q_{\infty,\C}$. Choose $N\ge1$ bounding the absolute
+values of the Hodge indices. Opposedness gives
+$G^j+\overline{G^{1-j}}=V_\C$. Summation by parts yields
+\[
+ h(D)=\sum_{j=1-N}^N\dim D^j-Nq
+     =\sum_{j=1}^N\big(\dim D^j+\dim D^{1-j}-q\big)\ge0 .
+\]
+Indeed the quotient by the real subspace $B$ commutes with
+conjugation, so $D^j+\overline{D^{1-j}}=Q_{\infty,\C}$.
+Each summand is therefore nonnegative.
+
+Lift an adapted basis of $D$ to vectors $v_1,\ldots,v_q$
+in $V_\C$, choosing $v_i\in G^{a_i}$ for a basis vector of
+index $a_i$. For $j>-N$ take $G'^j$ to be the span of those
+lifts with $a_i\ge j$. Put $G'^j=V_\C$ at $j\le-N$.
+Then $G'\subseteq G$ stepwise. Together with an orthonormal
+basis of $B_{K,\C}$, the lifts give a frame with uniformly bounded
+matrix and inverse for large $K$, since their images form a
+basis modulo the limiting kernel. It exhibits $G'$ and the
+kernel. For $F$ and the kernel take a separate orthonormal
+frame using $B_{K,\C}\subseteq\ker e_\C$. Thus the residue rule
+applies to the state with flags $F,G'$. Their images modulo
+$B_K$ have index sums $q-1$ and $h(D)$, respectively.
+Monotonicity and \eqref{eq:HLsize} give the lower bound
+$2Rq+2\eta(q-1)+2(1-\eta)h(D)$, which proves the assertion.
+\end{proof}
+
+\subsection{The arithmetic orbit of a dual Hodge class}
+
+Fix $x\in L(e)$. Adjoin the constant summand $\Q(0)$ to $U$,
+replacing $e$ by $(e,1)$ and retaining the notation $U,e$.
+This preserves the Hodge condition. An arithmetic action
+preserving the line of the new row fixes the row, by its last
+coordinate. Let $V$ be the marked Betti lattice. Write $T_0$
+for a smooth affine open of the $k$-Zariski closure of $x$
+in $T$ containing $x$. Shrink $T_0$ about $x$ so that the
+de Rham bundle has an algebraic frame over $k$. Write $C(z)$
+for the Betti-to-de Rham matrix in this frame and the local marking.
+
+If $x\notin T(k)$, take the $k$-Zariski closure of $(x,C(x))$
+in $T_0\times\GL(V)_k$ and choose a smooth affine open $W$ of
+this closure containing that point $\tilde x$. The point
+$\tilde x$ is generic over $k$. If $x\in T(k)$, use instead
+$(x,C(x),u)$, where $u$ is transcendental over $k(C(x))$,
+and take for $W$ a smooth affine open of the $k$-closure
+containing this triple $\tilde x$. For \textup{(A1)} choose a regular function on
+$T_0$ transcendental at $x$ in the first case and the coordinate
+$u$ in the second. In the first case submersivity of the pulled-back
+function on the sheet forces its image in $T$ to have positive
+dimension.
+
+Pull back $U$ to $W$. Let $\sigma$ be the matrix coordinate
+on $W$. On the de Rham side prescribe
+\begin{equation}\label{eq:HLflag}
+        F^0=U_{\dR},\qquad
+        F^1=\sigma(\ker e),\qquad F^2=0 .
+\end{equation}
+Griffiths transversality holds since $F^0=U_{\dR}$ and $F^2=0$.
+The equality $\sigma(\tilde x)=C(x)$ gives
+$C(x)^{-1}F^1_{\tilde x}=\ker e_\C$. Thus in Betti coordinates
+$e$ annihilates the first steps of both the active filtration
+at $\tilde x$ and the dormant filtration $G_x$.
+
+Apply \textup{(A1)} on $W$. Choose $N$ so that the Hodge
+indices of $U(-N)$ are nonnegative. Fix a single spreading for
+\cite[Theorem~5.5]{Mon} applied to $U(-N)$ with its Hodge
+filtration and to $U$ with \eqref{eq:HLflag}. The first
+comparison is the one required by \cite[Theorem~6.1]{Mon} for
+the contragredient action on $V^\vee$, whose orbit of $e$ is
+$e\Gamma_K$ in the notation below.
+Let $Z_K$ denote the resulting smooth geometrically integral
+component over its number field and $\Gamma_K$ its arithmetic
+image on $V\otimes\Z_2$. For a constant system coming from
+a variety over a number field, include its original field
+and all defining data before making this construction.
+
+\begin{lemma}\label{lem:HLorbit}
+For every sufficiently large scale in this construction
+$\Gamma_K$ fixes $e$.
+\end{lemma}
+
+\begin{proof}
+By \cite[Theorem~6.1]{Mon}, the span of $e\Gamma_K$ over
+$\Q_2$ is $D_K\otimes\Q_2$ for a rational space
+$D_K\subset V_\Q^\vee$ of subpower height, and the
+$\Z_2$-span has subpower index in its saturation. Set
+$B_K=D_K^\perp$, also of subpower height by elimination.
+Since $e\in D_K$, we have $B_K\subseteq\ker e_\Q$.
+If the assertion fails infinitely often, the last coordinate
+of $e$ shows that we can pass to a sequence with
+$q=\dim D_K\ge2$ fixed. Pass further to a sequence on which
+the real kernels have a limit.
+
+We bound the size of the quotient by $B_K$ in the original
+marking by $2Rq$. As in \cite[proof of Theorem~7.3]{Mon}, we
+first take a quotient of the finite groups and then subdivide
+the band. This construction applies to $B_K$ regardless of
+its position relative to the Hodge filtration.
+Let $M=\sum_{g\in\Gamma_K}\Z_2eg$ and
+$Q_K=V/(V\cap B_K)$, with projection $\pi_K$.
+Since $V\cap B_K$ is saturated,
+$M^{\mathrm{sat}}=Q_K^\vee\otimes\Z_2$ inside $V^\vee\otimes\Z_2$.
+Choose $q$ rows $e_i=eg_i$ whose images form a basis of $M/2M$.
+They form a $\Z_2$-basis of $M$ by Nakayama's lemma.
+Keeping $\Gamma_K$ fixed, take the connected marking cover
+corresponding to its action modulo $2^m$, where
+$m=\lfloor\epsilon\log_2 K\rfloor$.
+For $r=\operatorname{rank} V$ choose $\epsilon>0$ with
+$\alpha_0+\epsilon r^2<\alpha<1$, where $\alpha_0$ is from
+\textup{(A1)}. The marking cover has degree at most
+$2^{mr^2}$. The return estimate supplies packets $0,i$
+for the original marking and the $g_i$-markings, with the
+height-to-mass ratio at most $K^\alpha$. Use the exponent
+range of \cite[Theorem~5.5]{Mon} for this $\alpha$.
+
+On the full band put $X=L(V,F;G)$ at the packet point and
+$X_Q=(\pi_K)_!X$. The kernel lattice is saturated and stable
+after completion at two, so this quotient instruction transports
+at full depth. Subdivide the band into a bounded number of
+subbands $J$ of at most $m$ digits as in
+\cite[Proposition~7.1]{Mon}. On a subband of $j\le m$ digits
+transport to packet $i$ acts on rows by right multiplication
+by $g_i^{-1}$ modulo $2^j$. Thus $e_i$ induces the row $\bar e$
+of $e$ on the transported quotient. Prescribe all row-image
+sizes on these subbands in one application of
+\cite[Theorem~5.5]{Mon}. In the local marking the two filtrations
+vary analytically. The fine-sheet error is $o(e^{-cK})$ for
+every fixed $c>0$, hence smaller than both $e^{-C_0K}$ and
+$\exp(-\epsilon K^\beta)$ for large $K$. By
+\cite[Theorem~5.2(2)]{Mon} we may therefore use the filtrations
+at $\tilde x$ and $x$, respectively.
+
+Let $2^{a_1},\dots,2^{a_q}$ be the elementary divisors of
+$M\subset M^{\mathrm{sat}}$. On a subband of $j$ digits the
+joint kernel on the two real copies has order
+\[
+  2^{2\sum_{\nu=1}^q\min(j,a_\nu)}
+     \le [M^{\mathrm{sat}}:M]^2=K^{o(1)} .
+\]
+Apply \cite[(5.1)]{Mon} on each subband, compare the prescribed
+measurements, and then apply \cite[(5.2)]{Mon} in each packet.
+Additivity under grading gives
+\begin{align*}
+ \operatorname{size} X_{Q,(0)}
+ &\le\sum_{i,J}\operatorname{size}
+                \big((e_i)_!X_{Q,(0),J}\big)\\
+ &=\sum_{i,J}\operatorname{size}
+                \big(\bar e_!X_{Q,(i),J}\big)\\
+ &\le\sum_i\operatorname{size}\big(\bar e_!X_{Q,(i)}\big)
+  =\sum_i\operatorname{size}\big(e_!X_{(i)}\big)
+  \le 2Rq .
+\end{align*}
+For the last inequality the integral row $e$ on the original
+lattice annihilates $C(x)^{-1}F_{\tilde x}^1$ and $G_x^1$.
+It thus respects both filtrations with target a weight-zero
+line with both indices zero.
+The target has size $2R$ by \eqref{eq:HLsize}.
+
+This contradicts Lemma~\ref{lem:HLlower} because
+$q\ge2$. Thus $q=1$ eventually and the assertion follows.
+\end{proof}
+
+\subsection{From invariant cycles to the field of definition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:HL}]
+Let $x$ be an isolated point of $L(e)$. Suppose that $x\notin T(k)$.
+Lemma~\ref{lem:HLorbit} implies that $e$ is invariant under
+the geometric monodromy of $Z_K(\C)$ at all sufficiently
+large scales. The integral Betti action agrees after completion
+at $2$ with the geometric action, and the lattice is torsion-free.
+By the theorem of the fixed part
+\cite[Corollary~4.1.2]{DeligneII}, the invariant subspace on
+$Z_K(\C)$ is a constant subvariation of Hodge structure.
+Indeed, relative Poincar\'e duality and the K\"unneth formula
+realize the geometric tensor words, up to twists, as direct
+summands of cohomology of smooth projective fiber products.
+The fixed part assertion passes to these summands. Hence
+\[
+          d(z)=\sum_{a\ne0}\|e_z^{a,-a}\|_{\mathrm{Hdg}}^2
+\]
+is constant on the component when $e$ is continued from the
+initial marking. Each Hodge component of $e$ in the fixed part
+is flat, and so is the polarization. On the fine sheet the
+initial value tends to zero by continuity at $x$.
+
+Choose a closed coordinate ball about $x$ in the chart with
+no other point of $L(e)$. On its boundary $d$ has a positive
+minimum. The image of $Z_K$ in $T$ has positive dimension
+since the chosen regular function is submersive on the sheet.
+It cannot stay in this ball. Indeed the ball can be taken in
+an affine open of $T$, and any nonconstant affine coordinate
+on the image would then have bounded constructible image in
+$\mathbb A^1(\C)$, which is impossible. A path from the sheet
+to a point outside the ball exists by connectedness and
+smoothness. Stop at its first boundary crossing. On the
+projected path the original marking gives precisely the
+continued $e$. Constancy contradicts the boundary minimum for
+large $K$. This proves the isolated-point assertion.
+
+For any irreducible analytic branch of $L(e)$, take the space of pairs
+consisting of a point and an integral Hodge class of bounded
+polarization norm, with bound at least the norm of $e$.
+It is algebraic and finite over $T_\C$ by
+\cite[Theorem~1.1]{CDK}. In the local marking, projection
+identifies the germ at $(x,e)$ with the germ of $L(e)$.
+Let $A$ be the irreducible component carrying the lifted
+branch, and let $Y$ be its image. Finiteness gives
+$\dim Y=\dim A$, the dimension of the chosen branch. Work on a smooth
+open piece of the branch disjoint from the other local branches.
+In an affine $k$-chart choose $\dim Y$ regular
+functions over $k$ inducing local coordinates on that piece.
+Such functions are obtained from an affine embedding by a
+nonvanishing minor. Shrink the piece so that the coordinate
+map is biholomorphic onto an open polydisk. Points over
+$k$-valued tuples in the polydisk are isolated Hodge points
+of the restriction to the corresponding smooth local slices
+defined over $k$. The differentials are independent at the
+selected points, so these points lie in the smooth loci of the
+algebraic fibers. Applying the isolated-point assertion there
+shows that these points are $k$-rational.
+They are analytically dense on the piece, hence Zariski dense
+in $Y$. Therefore $Y$ descends to $k$, as is seen by solving
+the linear vanishing equations in each degree on the dense
+set of $k$-points.
+\end{proof}
+
+\section{Arithmetic and geometric consequences}
+\subsection{The arithmetic action at two}
+
+\begin{corollary}\label{cor:HLnumber}
+Assume \textup{(A1)--(A2)}. For a smooth projective variety
+$X$ over a number field $E\subset\C$, the comparison image of
+every rational Hodge class of codimension $p$ belongs to
+\[
+ H^{2p}_{\mathrm{\acute et}}(X_{\overline E},\Q_2(p))
+                  ^{\operatorname{Gal}(\overline E/E')}
+\]
+for some finite extension $E'/E$.
+\end{corollary}
+
+\begin{proof}
+Use the construction with $T=\operatorname{Spec}k$ and the
+dual of the indicated cohomology, so the Hodge class, after
+clearing denominators, is the initial row. Take the component
+$Z_K$ at any sufficiently large scale, with field of definition
+$E'\supseteq E$. For the system pulled back from $E$, the
+arithmetic representation on $Z_K$ factors through
+$\operatorname{Gal}(\overline E/E')$. The homomorphism from
+the arithmetic fundamental group to this latter group is
+surjective by geometric connectedness \cite[Exp.~IX, Th.~6.1]{SGA1}. The Betti
+marking is constant. Lemma~\ref{lem:HLorbit} therefore gives
+the asserted invariance.
+\end{proof}
+
+\subsection{Reduction to varieties over number fields}
+
+\begin{corollary}\label{cor:MS}
+Assume \textup{(A1)--(A2)}. For every smooth projective
+$X/\C$ and every rational Hodge class $v$ of codimension $p$
+on $X$, there are a smooth projective variety $Y/k$, a rational
+Hodge class $w$ of codimension $p$ on $Y_\C$, and a morphism
+$i:X\to Y_\C$ with $i^*w=v$. In particular the rational Hodge
+conjecture over $\C$ reduces to the case of smooth projective
+varieties over number fields.
+\end{corollary}
+
+\begin{proof}
+We give the invariant-cycle argument of \cite[proof of Proposition~0.7 in the arXiv version]{Voisin}.
+Spread $X$ to a smooth projective family $f:\mathcal X\to T$
+over a smooth integral quasi-projective $k$-variety, with $X$
+the fiber at $x\in T(\C)$ generic over $k$. This uses a finitely
+generated field of definition inside $\C$. Apply
+Theorem~\ref{thm:HL} to the dual of $R^{2p}f_*\Q(p)$, after
+choosing $N\ge1$ with $Nv$ integral. The algebraic image
+attached to a branch through $(x,Nv)$ is defined over $k$ and contains the
+$k$-generic point $x$, so it equals $T_\C$. The branch has
+dimension $\dim T$ by finiteness. Its germ in the smooth base
+therefore contains a neighborhood of $x$. By analytic continuation
+$v$ stays Hodge on the universal cover. Its monodromy orbit
+lies in the positive definite real space of
+type $(0,0)$ at $x$, has bounded denominator and fixed
+polarization norm, and hence is finite.
+
+The connected finite cover fixing $v$ is finite \'etale and
+descends to $k$ by Riemann existence and invariance of the
+geometric fundamental group under extension of algebraically
+closed fields of characteristic zero \cite[Exp.~XII, Th.~5.1 and Exp.~XIII, Prop.~4.6(a)]{SGA1}. Replace the
+family by this pullback and choose a smooth projective
+compactification $Y/k$ of its total space by resolution.
+For the inclusion of the chosen fiber into $Y_\C$, the global
+invariant cycle theorem \cite[proof of Corollary~4.1.2]{DeligneII} identifies the image of
+\[
+ i^*:H^{2p}(Y_\C,\Q)(p)\longrightarrow H^{2p}(X,\Q)(p)
+\]
+with the invariants. The surjection onto that image splits
+in polarizable rational Hodge structures, so $v$ has a
+rational Hodge lift $w$. If $w$ is algebraic then its pullback
+is algebraic, by functoriality of cycle classes for morphisms
+of smooth varieties. Finally $Y/k$ has a model over a number
+field. This proves the reduction.
+\end{proof}
+
+\begin{corollary}\label{cor:HLMT}
+Assume \textup{(A1)--(A2)}. Let $X$ be smooth and projective
+over a finitely generated field $E\subset\C$. Put
+$H=\bigoplus_j H^j(X_\C,\Q)\oplus\Q(1)$ and let $G_2^\circ$
+be the connected component of the Zariski closure of the
+arithmetic action in Betti coordinates. Then
+\[
+                     G_2^\circ\subseteq\MT(H)_{\Q_2}.
+\]
+The same inclusion holds on each individual cohomology group.
+\end{corollary}
+
+\begin{proof}
+In Corollary~\ref{cor:MS} applied to $X_\C$, use a spread with
+function field $kE$ and the embedding $kE\subset\C$ defining
+the generic point. The chosen lift to the finite cover is then
+defined over a finite extension of $kE$. Hence the inclusion
+$i$ of the fiber and the variety $Y$ descend to some finite
+extension of $E$, since $kE/E$ is algebraic and the data use
+only finitely many coefficients. After a further finite
+extension, the Hodge lift $w$ is invariant at two by
+Corollary~\ref{cor:HLnumber} applied to a number field of
+definition of $Y$. Functoriality gives the same conclusion
+for $i^*w$. This works also for every power of $X$.
+
+After a finite extension we may separate the geometric components
+$X_i$ of $X$. Put $d_i=\dim X_i$. Poincar\'e duality gives
+\[
+ H^b(X_i)^\vee\simeq H^{2d_i-b}(X_i)(d_i).
+\]
+Thus each tensor word in cohomology groups, their duals and Tate
+lines is a direct sum of K\"unneth summands of groups $H^a(P)(r)$,
+where $P$ is a product of components, with repetitions allowed.
+The empty product is the spectrum of the base field.
+These identifications commute with comparison and with the
+arithmetic action over the enlarged field. Weight zero forces
+$a=2r$. Each Hodge tensor is therefore fixed over some finite
+extension by the preceding argument applied to these products.
+The extension may depend on the tensor. In every case $G_2^\circ$
+fixes it.
+
+We write $\MT(H)$ for the Tannaka group of the category
+of rational Hodge structures generated by $H$, acting on $H$
+via the forgetful fiber functor. For this direct sum
+of polarizable pure structures it is the pointwise stabilizer
+of all rational Hodge tensors in tensor products of $H$ and
+$H^\vee$ \cite[Section~3]{DeligneMT}. The Tate line is already
+a summand. This proves the inclusion. Restricting the same
+argument to tensor words in one cohomology group gives the
+last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:HLTate}
+Fix $p$ and assume \textup{(A1)--(A2)}. If \eqref{cycle2} is
+surjective in codimension $p$ for every smooth projective variety
+over every number field, the rational Hodge conjecture holds in
+codimension $p$ for all smooth projective complex varieties.
+\end{corollary}
+
+\begin{proof}
+For a Hodge class $v$ of codimension $p$, take $i$, $Y$ and
+$w$ as in Corollary~\ref{cor:MS}. Choose a number field model
+of $Y$ and enlarge the field by Corollary~\ref{cor:HLnumber}
+so that the $2$-adic realization of $w$ is invariant.
+Surjectivity in codimension $p$ on this model expresses it as a
+$\Q_2$-linear combination
+of cycle classes. Let $A$ be the rational span of the Betti
+classes of those finitely many cycles. Compatibility of cycle
+classes gives $w\otimes1\in A\otimes\Q_2$. The image of $w$ in
+the rational quotient by $A$ is therefore zero. Thus $w$ is
+algebraic, as is $i^*w$.
+\end{proof}
+
+
+\section{A difference formula for quotients}\label{sec:diff}
+
+In this section we assume \textup{(A2)--(A3)}. In \cite[Theorem~5.2(4)]{Mon} the frame adapted to the dormant
+filtration and the kernel must have subpower norm and inverse
+norm in moving coordinates. For mixed weights, the rescaling of
+coordinates can violate this bound even for a fixed Hodge
+filtration and a fixed rational kernel. The splitting in
+\cite[Lemma~9.1 and Section~9.2]{Mon} lets us cancel the
+dormant term before applying the residue formula.
+
+Fix the scale, grid and generic exponent conventions of
+\cite[Section~5.2]{Mon}. Write $t=\exp(-K^\beta)$, and call
+a frame $t$-tempered when its matrix and inverse have norm
+$t^{-O(1)}$. Let $V$ be a rational vector space with a lattice
+$\Lambda$ and increasing rational weight filtration. In a
+weight-adapted lattice basis, moving coordinates rescale each
+coordinate of weight $m$ by a factor comparable to $K^{m/2}$.
+A frame with the $t$-tempered bound still satisfies it after
+this change. For a flag $F$ put
+$h(F)=\sum_j j\dim\operatorname{gr}_F^j$.
+Let $B\subset V$ be a rational subspace and
+$\pi:V\to Q=V/B$ the quotient, with quotient lattice
+$\Lambda/(\Lambda\cap B)$. Denote the image filtration by
+$(\pi F)^j=\pi_\C(F^j)$. Throughout we use one sufficiently
+large band, the same grid for every flag being compared, and
+the limiting sizes of \cite[Section~5.1]{Mon}.
+
+\begin{lemma}\label{lem:diff}
+Let $F_0,F_1$ be active flags and $G$ a common dormant flag,
+with the bounds on indices fixed. Assume each $F_i$ admits
+a $t$-tempered frame simultaneously adapted to $F_i$ and
+$B_\C$. Then
+\begin{align*}
+ &\operatorname{size}\big(\pi_!L(V,F_1;G)\big)
+     -\operatorname{size}\big(\pi_!L(V,F_0;G)\big)\\
+ &\hspace{35mm}=2\eta\big(h(\pi F_1)-h(\pi F_0)\big),
+\end{align*}
+where $\eta$ is the active length of the grid.
+For varying flags the right side is evaluated in the same
+limit. No common frame bound for $G$ and $B_\C$ is required.
+\end{lemma}
+
+\begin{proof}
+First suppose $B$ is coordinate in the weight-adapted basis.
+Enlarge the fixed index range to $[-N,N]$ if needed, before
+choosing the grid. Let $H$ have index $N$ on the coordinates
+of $B$ and $-N$ on the others. For an active flag $F$ put
+\[
+             X=L(V,F;G),\qquad Z=L(V,H;H).
+\]
+In the full assignment interval of \cite[Section~9.2]{Mon},
+the upper and lower endpoints place both indices at $N$ and
+$-N$ respectively, with the given weight shifts. Write $B^+$
+for the upper endpoint on the subspace and $Q^-$ for the
+lower endpoint on the complementary coordinates. The product
+description of $Z$ gives $Z|_B=B^+$ and $\pi_!Z=Q^-$.
+The subgroup residue of $X\vee Z$ is therefore $B^+$, by
+monotonicity and the upper bound on the entire assignment
+interval. Also $\pi_!X\ge Q^-$ by the lower bound. As
+pushforward preserves joins, $\pi_!(X\vee Z)=\pi_!X$.
+Additivity under grading now gives
+\begin{equation}\label{eq:diffjoin}
+   \operatorname{size}(\pi_!X)
+    =\operatorname{size}(X\vee Z)-\operatorname{size}(B^+).
+\end{equation}
+To compare \eqref{eq:diffjoin} for $F_1$ and $F_0$, apply
+the lattice isomorphism of \cite[Lemma~9.1]{Mon} before the
+weight shifts and restriction to a finite band.
+The two factors of the assignment for $F,G$ have the form
+$(A(F),D(G))$, by the four-entry construction in
+\cite[Section~9.2, \emph{Construction and size of the flag state}]{Mon}.
+The flags in this formula are written in moving coordinates.
+Each factor incorporates both an orientation and its conjugate.
+Joining with the assignment for $H,H$ thus gives
+\[
+            \big(A(F)\vee A(H),\ D(G)\vee D(H)\big).
+\]
+Lengths relative to the lower endpoint add across these
+factors, by the valuation identity and their common meet
+at the lower endpoint. The fixed weight shift followed by
+restriction to a sufficiently large band preserves the lattice
+operations and length differences on this entire interval,
+as proved in that same subsection of \cite{Mon}.
+Both the second factor and $\operatorname{size}(B^+)$ thus
+cancel on subtraction.
+
+Replace $G$ in both terms by the one-step flag concentrated
+at zero. A coordinate frame adapted to $B$ in moving
+coordinates is now a bounded simultaneous frame for this
+dormant flag. The assumed active frames suffice for
+\cite[Theorem~5.2(4)]{Mon}, so both quotient residues are
+given by their image flags. In the size formula of
+\cite[Theorem~5.2(1)]{Mon} the dimension and weight terms are
+identical for the two quotients and the dormant index sum is
+zero. Subtraction proves the formula for a coordinate kernel.
+
+For general $B$, take a rational basis adapted to both the
+weight filtration and $B$, clearing denominators to span a
+sublattice $\Lambda'\subseteq\Lambda$ of fixed finite index.
+Such a basis is obtained by successive extensions in the
+intersections with the weight steps and then in the quotients.
+The change of basis and its inverse preserve the weights, and
+the $t$-tempered active bounds persist. Write $i$ for the
+inclusion of lattices, $\bar i$ for the induced inclusion of
+quotient lattices and $\pi'$ for the new quotient map. Both
+indices divide $[\Lambda:\Lambda']$. Thus on the two copies of
+any finite band the kernels and cokernels have orders at most
+$[\Lambda:\Lambda']^2$, by elementary divisors.
+Both pushforwards preserve size by \cite[Lemma~5.1]{Mon}.
+For the states $X'$ and $X$ of the same filtrations on these
+lattices, the inclusion gives $i_!X'\le X$. Equality follows
+from the size formula and strict monotonicity of size. Hence
+\[
+       \bar i_!\pi'_!X'=\pi_!i_!X'=\pi_!X .
+\]
+The quotient sizes agree for each of $F_0,F_1$, so the calculation
+on $\Lambda'$ proves the lemma.
+\end{proof}
+
+
+\section{Two rates of approximation and the period locus}\label{sec:HLdr}
+
+We assume \textup{(A1)--(A3)}. We use the one-dimensional
+approximation argument of
+\cite[Section~2]{Mon} to find two sets of conjugates of a single
+closed point. Both approach the same lift of $x$. The first rate
+permits specialization of a filtration at $x$, while the second
+controls a basis adapted to the filtration and a hyperplane.
+
+\begin{lemma}\label{lem:HLpackets}
+Let $x\in\C$ be transcendental. Fix a smooth geometrically
+integral curve $P$ over a number field $E$ containing $i$,
+with a finite \'etale map to an open subset of the affine $z$-line
+and a local analytic section of this map near $x$. Fix
+an affine chart containing the chosen lift of $x$.
+There are scales $K\to\infty$, algebraic points $b_K$ on the
+chart and two packets of embeddings of $E(b_K)$ over $E$ with
+the following properties. Both packets stay on the section
+and converge uniformly to the chosen lift. With $\delta$ the
+smaller mass among all embeddings and $h$ the height on the
+chart, for some fixed $\alpha<1$ we have
+\[
+                  1+h(b_K)+\log K\le\delta K^\alpha .
+\]
+In the first packet $|z-x|=o(e^{-cK})$ for every fixed $c>0$.
+In the second packet $|z-x|\ge 1/\log K$.
+\end{lemma}
+
+\begin{proof}
+Choose $a_j\in\Q(i)$ tending to $2x$ and write
+\[
+     y_j=a_j-x,\qquad f_j(z)=z(a_j-z),\qquad w_j=f_j(x).
+\]
+Then $y_j\ne x$ and $y_j\to x$. Each $w_j$ is transcendental.
+For fixed $j$ the composite $P\to\mathbb A^1_z\to\mathbb A^1_w$
+is a geometrically connected finite \'etale cover of fixed
+degree $d$ after restriction to a suitable open in the target.
+The excluded values are algebraic. Over $w_j$ there are two
+different sheets through the chosen lifts of $x$ and $y_j$,
+for $j$ large. We may also remove the images of the finitely many
+points outside the fixed affine chart. For each fixed $j$ and
+all large $M$, the disk $|w-w_j|<e^{-M}$ lies in the resulting
+open and the two inverse branches lift through the given section.
+
+\smallskip\noindent\emph{A uniform exponent.}
+Apply the polynomial bound on a polydisk in
+\cite[Lemma~2.4]{Mon} to the fixed point $x$ on the line.
+For some $\xi_0\in(0,1)$ along a sequence $M\to\infty$, there
+is no nonzero $Q\in\Z[z]$, $\deg Q\le D'$, $D'\ge1$, with
+\[
+ \log\|Q\|_{\rm c}\le D'M^{\xi_0},\qquad
+ \log\sup_{|z-x|\le e^{-2M}}|Q(z)|\le-D'M^{1-\xi_0}.
+\]
+Here $\|\cdot\|_{\rm c}$ is the maximum absolute coefficient.
+Choose $0<\xi<\min(\xi_0,1/2)$. For every sufficiently large
+fixed $j$ the same exclusion holds at $w_j$ with exponent
+$\xi$ for all sufficiently large $M$ in this sequence.
+Indeed, otherwise let $P_0$ be an offending integer polynomial
+of degree at most $D$. Write $a_j=b/c$ with $b\in\Z[i]$ and
+$c$ a positive integer. The product
+\[
+     Q(z)=c^{2D} P_0(z(a_j-z)) P_0(z(\overline{a_j}-z))
+\]
+is a nonzero integer polynomial of degree at most $4D$.
+Its log coefficient norm is at most $2DM^\xi+O_j(D)$,
+by bounding the sums of the absolute coefficients of the factors.
+On $|z-x|\le e^{-2M}$ we have
+$|f_j(z)-w_j|\le |z-x|(|a_j-2x|+|z-x|)\le e^{-2M}$.
+The first factor has log supremum at most $-DM^{1-\xi}$,
+the second at most $DM^\xi+O_j(D)$. These bounds contradict
+the exclusion at $x$ with $D'=4D$ for $M$ large enough
+depending on $j$, uniformly in $D$.
+
+Fix $0<\theta<\xi$. In the proof of
+\cite[Lemma~2.6]{Mon}, a small section of order $m\ge1$ would
+give a nonzero integral polynomial of degree at most $2m$ with
+logarithmic coefficient norm $O(m)$ and logarithmic supremum on
+$|w-w_j|\le e^{-2M}$ at most
+\[
+       -mM^{1-\theta}+O_j(m)\le -2mM^{1-\xi}.
+\]
+For all sufficiently large $M$ in the sequence the coefficient
+bound is at most $2mM^\xi$ as well, uniformly in $m$.
+This contradicts the exclusion at $w_j$ with degree bound $2m$.
+The threshold for $M$ may depend on $j$.
+
+The simultaneous height tests of \cite[Proposition~2.1(ii),
+Section~2.7]{Mon} now give, for arbitrarily large $M$, a number
+$\rho\in(0,1]$ and one closed point on the cover with image $w$.
+On each sheet at least a fraction $\rho/(4d)$ of the embeddings
+over $E$ occur. Dividing this fraction by $[E:\Q]$ gives the
+absolute mass bound. Thus
+\[
+       1+h(w)\le M^{1-\theta}\rho,\qquad
+       \delta\ge\frac{\rho}{4d[E:\Q]} ,
+\]
+where the packets lie in the two prescribed sheets over
+$|w-w_j|<e^{-M}$. We use the absolute logarithmic Weil height.
+\par\smallskip\noindent\emph{Choice of the diagonal sequence.}
+For fixed $j$, the height of the lifted point $b_K$ on
+the affine chart satisfies $1+h(b_K)\le C_j(1+h(w))$.
+This follows from the polynomial equations of the coordinates
+over $E(w)$ and the root height bound, shrinking the target
+open if needed. The two sheets have $z$-coordinates at
+distance $O_j(e^{-M})$ from $x$ and $y_j$ respectively.
+Fix $1-\theta<\lambda<1$ and $(1-\theta)/\lambda<\alpha<1$,
+and take $K=\lceil M^\lambda\rceil$. For each $j$ take $M$
+large enough to make the scales increasing, the two errors at
+most $e^{-M/2}$ and
+$\max\{e^{-M/2},1/\log K\}<|x-y_j|/2$. Since
+$1\le M^{1-\theta}\rho$, we have
+\[
+ \frac{1+h(b_K)+\log K}{\delta}
+ \le 4d[E:\Q](C_j+\log K)M^{1-\theta}\le K^\alpha
+\]
+after increasing $M$ for this $j$, since $\lambda\alpha>1-\theta$.
+Now $M/K\to\infty$ gives the first rate. In the second packet,
+$|z-x|\ge |x-y_j|-e^{-M/2}>1/\log K$, while $y_j\to x$.
+\end{proof}
+
+
+\subsection{Arithmetic subspaces and their de Rham realizations}
+
+Let $U$ be a compatibly presented, possibly mixed, system over
+a number field $E\subset\C$. Write $V$ for its Betti space, $\Lambda\subset V$ for a Betti lattice, and
+$C:V_\C\to U_{\dR,\C}$ for comparison. A rational subspace
+$B\subset V$ is \emph{arithmetically stable} if $B_{\Q_2}$ is
+stable after a finite extension of $E$. Equivalently it is
+stable under the identity component of the $2$-adic algebraic
+monodromy group. Indeed, the Zariski closure of a finite-index
+subgroup contains the identity component, and the preimage of
+this component in the Galois group is open of finite index.
+
+\begin{proposition}\label{lineprop}
+Under \textup{(A1)--(A3)}, if a rational hyperplane $B$ is
+arithmetically stable, the hyperplane $C B_\C$ is defined
+over $k$.
+\end{proposition}
+\begin{proof}
+Write $B=\ker e$ for a primitive integral Betti row $e$. If
+the assertion fails, the projective row $e C^{-1}$ is not
+defined over $k$. Choose $a,b\in U_{\dR}(k)$ with
+$e C^{-1}b\ne0$ and
+\[
+                 x=-\frac{e C^{-1}a}{e C^{-1}b}
+                 \quad\text{transcendental}.
+\]
+This is possible by taking the ratio of two coordinates.
+On the constant system over the $z$-line take two algebraic
+flags. One is $F_*$ with only index zero, and the other is
+\[
+        F_z^0=U_{\dR,\C},\qquad
+        F_z^1=\C(a+zb),\qquad F_z^2=0 .
+\]
+The transcendence of $x$ implies that $a,b$ are linearly
+independent over $k$. Thus $a+zb$ never vanishes and both
+filtrations satisfy Griffiths transversality. In the Betti
+marking the generator $v_z=C^{-1}(a+zb)$ satisfies
+$e(v_z)=(z-x)eC^{-1}b$. We use the same notation $F_z$ for the
+pullback. The dormant Hodge filtration $G$ is constant.
+
+Take the common fixed spreading of \cite[Theorem~5.5]{Mon}
+for both filtrations. Enlarge $E$ to contain $\sqrt{-1}$, to
+define $a,b$ and the geometric component through the prescribed
+lift, and to make the action preserve $B_{\Q_2}$ and the
+completed Betti lattice $\Lambda_2=\Lambda\otimes\Z_2$. Apply
+Lemma~\ref{lem:HLpackets} to this component at $x$.
+The equality
+$(\Lambda\cap B)\otimes\Z_2=\Lambda_2\cap B_{\Q_2}$
+and saturation give a stable quotient at every finite depth.
+On one sufficiently large band prescribe the two quotient sizes
+for $F_z$ and $F_*$ in a single application of the comparison
+theorem. In any extension used to record the measurements take
+all lifts of the embeddings.
+
+At each selected embedding subtract the size for $F_*$ from
+that for $F_z$, using the same grid. The two packets give the
+same limiting difference. In the first packet stability replaces
+$F_z$ by $F_x$ since $v_x\ne0$ and the error is $o(e^{-cK})$
+for every fixed $c>0$. The active line lies in $B_\C$,
+so the difference is zero by Lemma~\ref{lem:diff}.
+In the other packet the determinant of a fixed basis of $B_\C$
+followed by $v_z$ is a nonzero constant times $z-x$.
+The cofactors are bounded. The matrix and its inverse therefore
+have norm $O(1+|z-x|^{-1})=O(\log K)$ in fixed coordinates.
+Passing to moving coordinates costs at most a fixed power of $K$,
+so the frame is $t$-tempered. The index of the induced active
+filtration on the quotient is $1$ for $F_z$ and $0$ for $F_*$.
+Lemma~\ref{lem:diff} gives a difference $2\eta\ge2\eta_0>0$,
+contradicting the equality of the two limits.
+\end{proof}
+
+\begin{corollary}\label{thm:HLdr}
+Assume \textup{(A1)--(A3)}. For $X/k$ smooth projective,
+every rational Hodge class on $X_\C$ has de Rham realization
+over $k$, with the Tate twist included in the comparison.
+\end{corollary}
+\begin{proof}
+Regard the class as a rational row $e$ on the dual of
+$H^{2p}(X)(p)$. Adjoin a unit and use the row $(e,1)$.
+Corollary~\ref{cor:HLnumber} makes its kernel arithmetically
+stable. Proposition~\ref{lineprop} gives the projective
+de Rham row over $k$. Its final coordinate is $1$, giving
+the actual de Rham row over $k$.
+\end{proof}
+
+\subsection{The full orbit at a fixed algebraic point}
+
+For the original system over $E$ put $W=U_{\dR}\otimes_E k$.
+Write $Z_C$ for the reduced $k$-Zariski closure of the comparison
+point $C$ in $\operatorname{Isom}_k(V\otimes_\Q k,W)$.
+By \cite[Theorem~7.3]{Mon} the identity component of the
+$2$-adic algebraic monodromy group descends in Betti coordinates
+to a subgroup $J\subseteq\GL(V)$ over $\Q$.
+
+Let $\mathcal T$ be the full Tannakian subcategory generated
+by $(W,V,C^{-1})$ in the category of de Rham--Betti objects
+with de Rham field $k$ and rational Betti coefficients.
+In particular, $\mathcal T$ is closed under subquotients. With
+$\omega_B$ and $\omega_{\dR}$ its two fiber functors, put
+\[
+ \mathcal P=\operatorname{Isom}^{\otimes}
+       (\omega_B\otimes_\Q k,\omega_{\dR}) .
+\]
+We use the inverse of the comparison in
+\cite[Definition~6.3]{KSV}. Evaluation on the generator realizes
+$\mathcal P$ as a closed subscheme of the isomorphism scheme
+above. Indeed, this holds for the group by
+\cite[Proposition~2.21(b)]{DM} and hence for the torsor after
+trivialization over $\C$ and faithfully flat descent.
+
+\begin{theorem}\label{orbit}
+Under \textup{(A1)--(A3)}, for every such system,
+\begin{equation}\label{orbitformula}
+               (Z_C)_\C=C J_\C,\qquad
+            \trdeg_k k(C)=\dim J .
+\end{equation}
+Over $k$ one has $Z_C=\mathcal P$.
+\end{theorem}
+
+\begin{proof}
+The orbit bound of \cite[Theorem~7.3]{Mon} puts
+$J_\C C^{-1}$ in the locus of $C^{-1}$. Inversion is an
+isomorphism over $k$, so $C J_\C\subseteq (Z_C)_\C$.
+
+Fix a column space $P=\Q^{\dim V}$ with trivial action.
+Let $A_d$ be the space of polynomials of degree at most $d$
+on $\Hom(P,V)$, with action
+\[
+                    R(g)f(B)=f(g^{-1}B).
+\]
+Identify $P$ with $V$ by the chosen basis when restricting
+polynomials to $J$. For any isomorphism $D:V_\C\to W_\C$ the
+same formula defines $R(D)$ with values in the polynomials
+on $\Hom(P_\C,W_\C)$. As a representation,
+\[
+ A_d=\bigoplus_{j=0}^d \operatorname{Sym}^j(V^\vee\otimes P).
+\]
+Choose $d$
+so large that the kernel $I$ of restriction to $J$ in
+$A_d$ defines $J$ set-theoretically on the invertible locus.
+Such $d$ exists by finite generation, clearing powers of the
+determinant. The stabilizer of $I$ is exactly $J$. Indeed
+$J$ preserves $I$, and for a stabilizing $g$ evaluation at the
+identity gives $f(g^{-1})=0$ for every $f\in I$.
+
+If $I=0$, then $J=\GL(V)$ and the orbit inclusion already
+gives $(Z_C)_\C=CJ_\C$. Otherwise put $r=\dim I$.
+The Pl\"ucker line $\ell=\bigwedge^r I$ has the same stabilizer
+as $I$, since $I=\{u\in A_d:u\wedge\ell=0\}$. Regard $\ell$
+as a line of linear forms on
+\[
+                         U'=\bigwedge^r(A_d^\vee).
+\]
+The rational symmetrizers and antisymmetrizers realize $U'$ as
+a direct summand of a sum of tensor powers of the original
+system, including the unit. These projectors are compatible
+in all three realizations. The hyperplane annihilated by
+$\ell$ is arithmetically stable because $\ell$ is $J$-stable.
+By Proposition~\ref{lineprop} its de Rham image and hence the
+annihilator line $\ell_{\dR}$ are defined over $k$. In bases,
+comparison on $U'$ is $(\bigwedge^r R(C))^{-t}$, so
+$\ell_{\dR}=(\bigwedge^r R(C))\ell$.
+
+The closed condition on an isomorphism $D$ that
+$(\bigwedge^r R(D))\ell=\ell_{\dR}$ is defined over $k$ and
+holds at $C$. By the stabilizer calculation it is equivalent
+over $\C$ to $C^{-1}D\in J_\C$. This proves the reverse
+inclusion. Since $k(Z_C)=k(C)$ via evaluation at the generic
+point $C$, the dimension formula follows.
+
+The closed $k$-subscheme $\mathcal P$ contains $C$ and hence
+$Z_C$. If $I\ne0$, the pair of lines $\ell,\ell_{\dR}$ is a
+subobject of the tensor construction dual to $U'$. Every tensor
+isomorphism preserves it and therefore satisfies the same line
+condition. If $I=0$, the orbit is already the whole isomorphism
+space. This proves equality on complex points in both cases.
+The torsor is smooth in characteristic zero, and $Z_C$ is
+geometrically reduced since $k$ is perfect. Equality thus holds
+as schemes over $\C$ and descends to $k$.
+\end{proof}
+
+After inversion, the period locus is therefore both the
+subtorsor it generates in the sense of \cite[Definition~2.3]{BC}
+and the functorial torsor of \cite[Definition~6.3]{KSV}.
+The latter respects all subobjects. For a semisimple generated
+category it can also be described by the invariant tensor
+equations of \cite[Definition~2.4]{BC}, as explained after
+\cite[Definition~6.3]{KSV}.
+
+For a rational subspace $B$ of a tensor construction,
+its de Rham image is defined over $k$ if and only if $B$ is
+$J$-stable. Indeed, if the image is defined over $k$, the
+condition of carrying $B$ to that image holds on the whole
+locus $CJ_\C$. Conversely, if $B$ is $J$-stable, the induced
+map to the Grassmannian is constant there, and evaluation at a
+$k$-point of $Z_C$ gives a $k$-rational image.
+
+\subsection{Descent in the total de Rham bundle}
+\begin{corollary}\label{cor:HLtotal}
+Assume \textup{(A1)--(A3)}. Let $f:\mathcal X\to T$ be a
+smooth projective family over a $k$-variety $T$. Fix a lattice
+in $R^{2p}f_*\Q(p)$ preserved by monodromy and a flat rational
+polarization. For a fixed denominator bound and a fixed
+polarization norm, every irreducible component of the locus of
+rational Hodge classes in the total de Rham bundle is defined
+over $k$. The same holds for weight-zero tensor constructions
+on smooth projective cohomology with Tate twists.
+\end{corollary}
+
+\begin{proof}
+First suppose that $T$ is smooth and quasi-projective.
+For a denominator bound $D$ and squared norm $c$, take, for
+each $1\le m\le D$, the integral locus of squared norm $m^2c$
+and divide the classes by $m$. The norm is locally constant
+on the space of pairs, so \cite[Theorem~1.1]{CDK} gives finitely
+many algebraic components, finite over $T_\C$. Fix one
+$m$ and an irreducible component $A$ of the integral space of
+pairs of squared norm $m^2c$. Let $Y$ be its image in the base.
+Theorem~\ref{thm:HL} gives a $k$-model of $Y$ (the zero class
+gives the zero section). Choose a smooth dense $k$-open
+$S\subseteq Y$. At a general complex point of $S$ a local
+branch of $A$ gives, after division by $m$, a flat Hodge class.
+Its continuation on the universal cover of $S(\C)$ remains
+Hodge by analyticity and has finite orbit by positivity.
+
+As in Corollary~\ref{cor:MS}, pass to a connected finite
+\'etale cover $S'\to S$ over $k$ fixing the class.
+By global invariant cycles and the splitting in the proof of
+Corollary~\ref{cor:MS}, a Hodge class $w$ on a smooth projective
+compactification over $k$ of $\mathcal X\times_T S'$ restricts
+to the given class on one fiber and hence, by flatness, on every fiber
+with that continuation. By Corollary~\ref{thm:HLdr} its
+de Rham realization is defined over $k$. The restriction
+map from the constant de Rham bundle of the compactification
+to the relative de Rham bundle over $S'$ is algebraic over
+$k$, by functoriality applied to the family of inclusions.
+The closure of the image of this section in the original bundle
+is therefore defined over $k$. To see that it is the required
+image, consider the analytic map from $A^{\mathrm{an}}$ to the
+bundle given by its tautological class divided by $m$. This map is proper since
+$A$ is finite over the base and the bundle is separated. By
+Remmert's proper mapping theorem its image is a closed
+irreducible analytic set. It has dimension $\dim Y$ since it
+projects onto $Y$ and $\dim A=\dim Y$. It contains the chosen
+local branch of the section. The Zariski closure of the image of
+the section is irreducible of the same dimension, since
+$S'$ is finite over $S$. The two analytic sets thus agree by
+the identity theorem. Taking the maximal images gives the
+irreducible components of the locus.
+
+For tensor words apply relative Poincar\'e duality in each
+relative dimension and the K\"unneth projections on fiber
+products. The identifications are algebraic over $k$ on de Rham
+bundles, so the same argument gives the lifted sections of
+all the summands on a common finite cover. Their direct sum
+recovers the chosen class.
+
+For general $T$ work on affine opens of its reduction. Take
+a projective surjection from a disjoint union of smooth
+quasi-projective $k$-varieties by resolving the components.
+Relative de Rham cohomology of the smooth projective family
+commutes with this base change. The induced map of total bundles
+is proper and maps the locus upstairs onto the given locus.
+Its finitely many component images are closed and defined over
+$k$. Their maximal members give the desired components on each
+open, and taking closures proves the assertion.
+\end{proof}
+
+
+\subsection{The cycle problem in de Rham--Betti form}
+
+Let $Y/E$ be smooth projective over a number field in $\C$.
+Set $V=H^{2p}(Y_\C,\Q)(p)$ and
+\[
+ \mathcal D^p(Y)=\{v\in V:Cv\in V_{\dR}(k)\}.
+\]
+Here $V_{\dR}$ denotes the corresponding de Rham space and
+the twist is included in $C$. Denote the space of classes
+in $V_{\Q_2}$ fixed over some finite extension of $E$ by
+$\mathcal T^p_2(Y)$.
+
+\begin{corollary}\label{dRBcycle}
+Under \textup{(A1)--(A3)}, one has
+\[
+                  \mathcal D^p(Y)\otimes_\Q\Q_2
+                         =\mathcal T^p_2(Y).
+\]
+In particular surjectivity of \eqref{cycle2} for $Y$ over all
+finite extensions of $E$ is equivalent to the assertion that
+every class in $\mathcal D^p(Y)$ is a rational combination
+of classes of algebraic cycles on $Y_k$.
+\end{corollary}
+
+\begin{proof}
+A rational vector $v$ belongs to $\mathcal D^p(Y)$ precisely
+when it is fixed by $J$. Indeed $Cv$ is defined over $k$ if and
+only if $D\mapsto Dv$ is constant on $(Z_C)_\C$, by evaluating
+at a $k$-point for the reverse implication. Apply
+Theorem~\ref{orbit}. Taking invariants commutes with extension
+of scalars since it is the kernel of the difference of the
+coaction and the trivial coaction. The identity component fixes
+precisely the potentially invariant vectors. This proves the
+displayed equality. Surjectivity over all finite extensions
+then gives the rational span assertion by the quotient-space
+argument of Corollary~\ref{cor:HLTate}.
+
+Conversely, for any finite extension $E'/E$, write an
+$E'$-invariant class as a finite $\Q_2$-linear combination of
+cycle classes over $k$. Choose a common finite Galois field
+of definition $L/E'$ for the cycles and put $p_L:Y_L\to Y_{E'}$.
+Replacing each cycle $Z$ by $[L:E']^{-1}(p_L)_*Z$ averages its
+geometric class over $\operatorname{Gal}(L/E')$. The average
+of the given invariant is the invariant itself.
+\end{proof}
+
+\smallskip\noindent\emph{Conjugation fixing the algebraic numbers.}
+Under the same inputs, for any smooth projective $X/\C$
+and $\tau\in\operatorname{Aut}(\C/k)$, the de Rham conjugate
+of a rational Hodge class is rational Hodge on $X^\tau$.
+Use the expression $i^*w$ of Corollary~\ref{cor:MS}.
+By Corollary~\ref{thm:HLdr}, $w_{\dR}$ is fixed by $\tau$,
+so the conjugate is the realization of $(i^\tau)^*w$.
+For an automorphism acting nontrivially on $k$ one would
+also have to control the conjugate of $w_{\dR}$.
+
+\section{Tate classes, Hodge classes and period dimensions}
+\label{sec:equiv}
+
+For $X$ smooth projective over $k$ put
+$H_X=\bigoplus_j H^j(X_\C,\Q)\oplus\Q(1)$.
+Use the de Rham realization over $k$ and write $C_X$
+for its full comparison matrix. The Tate summand makes the
+twists explicit. Consider the numerical assertion
+\begin{equation}\label{hper}
+                \trdeg_k k(C_X)=\dim\MT(H_X).
+\end{equation}
+The group on the right is defined by rational Hodge tensors.
+A motivic interpretation would require a separate identification
+with the relevant motivic Galois group.
+\pagebreak[3]
+
+\begin{theorem}\label{equiv}
+Under \textup{(A1)--(A3)}, the following are equivalent.
+\begin{enumerate}
+\item The cycle maps \eqref{cycle2} are surjective for all
+smooth projective varieties over number fields in every
+codimension.
+\item The rational Hodge conjecture holds over $\C$, and
+\eqref{hper} holds for all smooth projective $X/k$.
+\end{enumerate}
+If these conditions hold, the full period locus for $H_X$ is
+$C_X\MT(H_X)_\C$, cut out by the comparisons of algebraic
+cycle tensors on powers of $X$ and the structural tensor maps.
+These maps include the projections to the cohomological degrees
+and to the Tate summand, the unit and evaluation maps, and the
+K\"unneth and Poincar\'e duality identifications. Comparison
+on powers is induced by tensor products.
+For a disconnected $X$ these identifications are taken on
+products of components, viewed as open and closed in the powers.
+\end{theorem}
+
+\begin{proof}
+Assume (1). Applying Corollary~\ref{cor:HLTate} for each $p$
+gives the rational Hodge conjecture. Choose a model of $X$
+over a finite Galois extension of $\Q$ large enough that its
+$2$-adic algebraic monodromy group is connected, hence equal
+to $J_{\Q_2}$.
+
+By \cite[Theorem~1 and Remark~(i)]{Moonen} the cohomology
+representations are semisimple. In Moonen's proof the model
+is viewed as a $\Q$-scheme. Its powers split after
+finite extension into disjoint unions of products of conjugate
+components. Condition~(1) supplies the Tate assertion on each
+product over every further finite extension, as required by
+the determinant-line argument. The direct sum
+with the Tate line is still semisimple, so $J_{\Q_2}$ and hence
+$J$ are reductive.
+
+Corollary~\ref{cor:HLMT} gives $J\subseteq\MT(H_X)$ after
+extension to $\Q_2$, hence over $\Q$. Conversely, decompose a
+$J_{\Q_2}$-invariant tensor into its K\"unneth components as in
+the proof of that corollary. Over a finite extension separating
+the components, each term lies in a group $H^a(P)(r)$ for a
+product $P$ of components. At a place of good reduction of
+residue cardinality $q$ and residue characteristic different
+from $2$, geometric Frobenius has eigenvalues of absolute value
+$q^{(a-2r)/2}$ by the Weil conjectures. A nonzero invariant
+forces $a=2r$.
+Condition~(1) therefore expresses each term as a $\Q_2$-linear
+combination of algebraic cycle classes. These are fixed by
+$\MT(H_X)_{\Q_2}$.
+
+To recover $J$, use $A_d$ and $I$ from the proof of
+Theorem~\ref{orbit}. Reductivity gives a $J$-equivariant
+projection $A_d\to I$. Viewed as an endomorphism of $A_d$,
+this projection is a $J$-invariant tensor in a direct summand
+of a sum of tensor words. Hence $\MT(H_X)$ fixes the projection
+and preserves its image $I$. The stabilizer calculation gives
+$\MT(H_X)\subseteq J$. Thus $J=\MT(H_X)$, and \eqref{hper}
+and the period locus formula follow from \eqref{orbitformula}.
+For the last description, every rational Hodge tensor is
+represented by algebraic cycles on the requisite powers.
+If a cycle is initially defined over $\C$, spreading its
+finitely many components over a connected smooth base over
+$k$ and specializing at a $k$-point preserves its Betti class
+on the constant variety. This follows from flatness after
+shrinking and local constancy of the fiber cycle classes.
+For an isomorphism $D$ respecting the structural maps, the
+cycle equations say precisely that $C_X^{-1}D$ fixes the
+corresponding Betti tensors. These tensors span the Hodge
+tensors under the identifications above, so the common locus
+is $C_X\MT(H_X)_\C$.
+
+Conversely assume (2). By \eqref{hper} and
+Theorem~\ref{orbit}, $\dim J=\dim\MT(H_X)$. The closed
+inclusion of Corollary~\ref{cor:HLMT} is therefore an equality
+since both groups are connected. In particular every invariant in
+$H^{2p}(X_{\bar E},\Q_2(p))$ for a number field model over $E$
+is fixed by $\MT(H_X)_{\Q_2}$. The invariants are therefore
+contained in the scalar extension of the rational Hodge
+classes, since taking invariants of an algebraic representation
+commutes with extension of scalars. By the assumed Hodge
+conjecture and the preceding specialization argument these
+are spanned by classes of cycles over $k$. Over a common
+finite Galois extension of $E$ defining those cycles, the
+normalized trace argument of Corollary~\ref{dRBcycle} gives
+cycles over $E$ representing the invariant with $\Q_2$
+coefficients. This proves surjectivity of \eqref{cycle2}.
+\end{proof}
+
+The reduction in Theorem~\ref{thm:mainH} preserves codimension
+and uses only \textup{(A1)--(A2)}. The equivalence uses
+\textup{(A3)} as well and leaves unconditional surjectivity of
+\eqref{cycle2} open.
+
+\smallskip\noindent\textit{AI disclosure.}
+GPT-6.3 Astra (OpenAI) supplied the proof. The authors revised
+and formalized it.
+
+\begin{thebibliography}{99}
+\bibitem{BC}
+J.-B.~Bost and F.~Charles,
+\href{https://doi.org/10.1515/crelle-2014-0025}{Some remarks concerning the Grothendieck period conjecture},
+J. Reine Angew. Math. \textbf{714} (2016), 175--208.
+\bibitem{CDK} E.~Cattani, P.~Deligne and A.~Kaplan,
+\href{https://arxiv.org/abs/alg-geom/9402009}{\emph{On the locus of Hodge classes}},
+J. Amer. Math. Soc. \textbf{8} (1995), 483--506.
+\bibitem{DeligneII} P.~Deligne,
+\href{https://doi.org/10.1007/BF02684692}{\emph{Th\'eorie de Hodge II}},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{40} (1971), 5--57.
+\bibitem{DeligneMT} P.~Deligne, notes by J.~S.~Milne,
+\href{https://www.jmilne.org/math/Documents/Deligne82.pdf}{\emph{Hodge cycles on abelian varieties}},
+in \emph{Hodge Cycles, Motives, and Shimura Varieties},
+Lecture Notes in Math. \textbf{900}, Springer, 1982, 9--100.
+\bibitem{DM} P.~Deligne and J.~S.~Milne,
+\href{https://www.jmilne.org/math/xnotes/tc.pdf}{\emph{Tannakian categories}},
+in \emph{Hodge Cycles, Motives, and Shimura Varieties},
+Lecture Notes in Math. \textbf{900}, Springer, 1982, 101--228.
+\bibitem{SGA1} A.~Grothendieck et al.,
+\emph{Rev\^etements \'etales et groupe fondamental} (SGA~1),
+Lecture Notes in Math. \textbf{224}, Springer, 1971.
+\bibitem{KOU} B.~Klingler, A.~Otwinowska and D.~Urbanik,
+\href{https://doi.org/10.24033/asens.2555}{\emph{On the fields of definition of Hodge loci}},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{56} (2023), 1299--1312.
+\bibitem{KSV}
+T.~Kreutz, M.~Shen and C.~Vial,
+\href{https://arxiv.org/abs/2206.08618v2}{\emph{Around the de Rham--Betti conjecture}},
+arXiv preprint 2206.08618v2 (2023).
+\bibitem{Moonen}
+B.~Moonen, \href{https://arxiv.org/abs/1709.04489v2}{A remark on the Tate conjecture},
+arXiv:1709.04489v2, 2018.
+\bibitem{Scope}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md}{\emph{Arithmetic tensor geometry, periods and transcendence}},
+formalization scope, family 382, consulted 13 December 2026.
+\bibitem{Mon}
+OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}},
+preprint dated 9 December 2026, repository edition of 11 December 2026.
+\bibitem{Voisin} C.~Voisin,
+\href{https://doi.org/10.1112/S0010437X07002837}{\emph{Hodge loci and absolute Hodge classes}},
+Compos. Math. \textbf{143} (2007), 945--958.
+See also \href{https://arxiv.org/abs/math/0605766}{arXiv:math/0605766}.
+\end{thebibliography}
+\end{document}
