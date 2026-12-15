@@ -1,0 +1,353 @@
+Checked 101 modules and 2071 theorems (including generated theorems).
+Transitive axioms: [propext, Quot.sound, Classical.choice]
+Checked dependency route for TateToHodge.Manuscript.theorem11_surjective
+Checked dependency route for TateToHodge.Manuscript.theorem11_support
+Checked dependency route for TateToHodge.Manuscript.theorem11_cocycle
+Checked dependency route for TateToHodge.Manuscript.HLnumber
+Checked dependency route for TateToHodge.Manuscript.MS
+'TateToHodge.Manuscript.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+TateToHodge.Manuscript.descend {p : ℕ} (t : TateToHodge.Geometry.Theory p) {L : TateToHodge.Mon.Systems}
+  (ar : TateToHodge.Mon.Arithmetic L) (spread : TateToHodge.Geometry.SpreadingOut) (smooth : TateToHodge.CDK.SmoothLoci)
+  (models : TateToHodge.Geometry.NumberFieldDescent) (split : TateToHodge.Geometry.Semisimplicity t)
+  (relative : TateToHodge.Geometry.Variations L t) (constant : TateToHodge.Geometry.ConstantTheory L t)
+  (tate : ∀ {Y : TateToHodge.Geometry.Variety ℂ} (m : TateToHodge.Geometry.Model Y), Function.Surjective ⇑(t.cycle2 m))
+  (X : TateToHodge.Geometry.Variety ℂ) (v : ↥(t.hodge X)) :
+  ∃ Y M i w D,
+    ∃ (h : FiniteDimensional M.E ↥D),
+      ∃ c,
+        (TateToHodge.Geometry.Variety.pullbackBetti (2 * p) i) ↑w = ↑v ∧
+          (∀ (σ : (M.extend D h).Γ),
+              ((t.rho (M.extend D h)) σ) ((TateToHodge.Geometry.scalar p Y) ↑w) =
+                (TateToHodge.Geometry.scalar p Y) ↑w) ∧
+            (c.sum fun z a => a • (t.cl Y) ((t.base (M.extend D h)) z)) = ↑w ∧
+              (c.sum fun z a => a • (t.cl X) (t.pull i ((t.base (M.extend D h)) z))) = ↑v
+'TateToHodge.Manuscript.theorem11' depends on axioms: [propext, Classical.choice, Quot.sound]
+TateToHodge.Manuscript.theorem11 {p : ℕ} (t : TateToHodge.Geometry.Theory p) {L : TateToHodge.Mon.Systems}
+  {a : TateToHodge.Etale.Classes p} (b : TateToHodge.Etale.Comparison t a) (ar : TateToHodge.Mon.Arithmetic L)
+  (spread : TateToHodge.Geometry.SpreadingOut) (smooth : TateToHodge.CDK.SmoothLoci)
+  (models : TateToHodge.Geometry.NumberFieldDescent) (split : TateToHodge.Geometry.Semisimplicity t)
+  (relative : TateToHodge.Geometry.Variations L t) (constant : TateToHodge.Geometry.ConstantTheory L t)
+  (tate :
+    ∀ {K : Type} [inst : Field K] [inst_1 : CharZero K] [inst_2 : FiniteDimensional ℚ K]
+      [inst_3 : Algebra K TateToHodge.Geometry.Ω] (Y : TateToHodge.Geometry.Variety K),
+      Function.Surjective ⇑(TateToHodge.Etale.Comparison.cycle Y b))
+  (X : TateToHodge.Geometry.Variety ℂ) (v : X.Betti (2 * p)) (h : 1 ⊗ₜ[ℚ] v ∈ t.F X ↑p) :
+  v ∈ Submodule.span ℚ (Set.range ⇑(t.cl X))
+'TateToHodge.Manuscript.theorem11_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+TateToHodge.Manuscript.theorem11_surjective {p : ℕ} (t : TateToHodge.Geometry.Theory p) {L : TateToHodge.Mon.Systems}
+  {a : TateToHodge.Etale.Classes p} (b : TateToHodge.Etale.Comparison t a) (ar : TateToHodge.Mon.Arithmetic L)
+  (spread : TateToHodge.Geometry.SpreadingOut) (smooth : TateToHodge.CDK.SmoothLoci)
+  (models : TateToHodge.Geometry.NumberFieldDescent) (split : TateToHodge.Geometry.Semisimplicity t)
+  (relative : TateToHodge.Geometry.Variations L t) (constant : TateToHodge.Geometry.ConstantTheory L t)
+  (tate :
+    ∀ {K : Type} [inst : Field K] [inst_1 : CharZero K] [inst_2 : FiniteDimensional ℚ K]
+      [inst_3 : Algebra K TateToHodge.Geometry.Ω] (Y : TateToHodge.Geometry.Variety K),
+      Function.Surjective ⇑(TateToHodge.Etale.Comparison.cycle Y b))
+  (X : TateToHodge.Geometry.Variety ℂ) : Function.Surjective ⇑(t.bettiCycle X (X.rationalEquivalence p) ⋯)
+'TateToHodge.Manuscript.theorem11_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+TateToHodge.Manuscript.theorem11_support {p : ℕ} (t : TateToHodge.Geometry.Theory p) {L : TateToHodge.Mon.Systems}
+  {a : TateToHodge.Etale.Classes p} (b : TateToHodge.Etale.Comparison t a) (ar : TateToHodge.Mon.Arithmetic L)
+  (spread : TateToHodge.Geometry.SpreadingOut) (smooth : TateToHodge.CDK.SmoothLoci)
+  (models : TateToHodge.Geometry.NumberFieldDescent) (split : TateToHodge.Geometry.Semisimplicity t)
+  (relative : TateToHodge.Geometry.Variations L t) (constant : TateToHodge.Geometry.ConstantTheory L t)
+  (tate :
+    ∀ {K : Type} [inst : Field K] [inst_1 : CharZero K] [inst_2 : FiniteDimensional ℚ K]
+      [inst_3 : Algebra K TateToHodge.Geometry.Ω] (Y : TateToHodge.Geometry.Variety K),
+      Function.Surjective ⇑(TateToHodge.Etale.Comparison.cycle Y b))
+  (X : TateToHodge.Geometry.Variety ℂ) : t.hodge X = X.algebraicSpace p
+'TateToHodge.Manuscript.theorem11_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+TateToHodge.Manuscript.theorem11_cocycle {p : ℕ} (t : TateToHodge.Geometry.Theory p) {L : TateToHodge.Mon.Systems}
+  {a : TateToHodge.Etale.Classes p} (b : TateToHodge.Etale.Comparison t a) (ar : TateToHodge.Mon.Arithmetic L)
+  (spread : TateToHodge.Geometry.SpreadingOut) (smooth : TateToHodge.CDK.SmoothLoci)
+  (models : TateToHodge.Geometry.NumberFieldDescent) (split : TateToHodge.Geometry.Semisimplicity t)
+  (relative : TateToHodge.Geometry.Variations L t) (constant : TateToHodge.Geometry.ConstantTheory L t)
+  (tate :
+    ∀ {K : Type} [inst : Field K] [inst_1 : CharZero K] [inst_2 : FiniteDimensional ℚ K]
+      [inst_3 : Algebra K TateToHodge.Geometry.Ω] (Y : TateToHodge.Geometry.Variety K),
+      Function.Surjective ⇑(TateToHodge.Etale.Comparison.cycle Y b))
+  (X : TateToHodge.Geometry.Variety ℂ) (v : X.Betti (2 * p)) (z : ↥((t.deRham X).cover.totalComplex.cycles (2 * p)))
+  (hz : ∀ (i j : ℕ), j < p → ↑z i j = 0)
+  (image : ((t.deRham X).cover.totalComplex.boundaries (2 * p)).mkQ z = (t.deRham X).compare (1 ⊗ₜ[ℚ] v)) :
+  ∃ c, (c.sum fun u a => a • t.prime X u) = v
+'TateToHodge.Manuscript.HLnumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+TateToHodge.Manuscript.HLnumber {p : ℕ} {X : TateToHodge.Geometry.Variety ℂ} (t : TateToHodge.Geometry.Theory p)
+  {L : TateToHodge.Mon.Systems} (ar : TateToHodge.Mon.Arithmetic L) (constant : TateToHodge.Geometry.ConstantTheory L t)
+  (M : TateToHodge.Geometry.Model X) (v : ↥(t.hodge X)) :
+  ∃ D,
+    ∃ (h : FiniteDimensional M.E ↥D),
+      ∀ (σ : (M.extend D h).Γ),
+        ((t.rho (M.extend D h)) σ) ((TateToHodge.Geometry.scalar p X) ↑v) = (TateToHodge.Geometry.scalar p X) ↑v
+'TateToHodge.Manuscript.MS' depends on axioms: [propext, Classical.choice, Quot.sound]
+TateToHodge.Manuscript.MS {p : ℕ} {X : TateToHodge.Geometry.Variety ℂ} (t : TateToHodge.Geometry.Theory p)
+  {L : TateToHodge.Mon.Systems} (ar : TateToHodge.Mon.Arithmetic L) (spread : TateToHodge.Geometry.SpreadingOut)
+  (smooth : TateToHodge.CDK.SmoothLoci) (models : TateToHodge.Geometry.NumberFieldDescent)
+  (split : TateToHodge.Geometry.Semisimplicity t) (relative : TateToHodge.Geometry.Variations L t) (v : ↥(t.hodge X)) :
+  ∃ Y _M i, ∃ w ∈ t.hodge Y, (TateToHodge.Geometry.Variety.pullbackBetti (2 * p) i) w = ↑v
+def TateToHodge.Mon.Arithmetic : TateToHodge.Mon.Systems → Prop :=
+fun L =>
+  ∀ {ι X G Y U : Type} [inst : Fintype ι] [inst : TopologicalSpace X] [inst_1 : Group G] [inst_2 : AddCommGroup U]
+    [inst_3 : Module ℂ U] [inst_4 : AddCommGroup Y] [inst_5 : Module ℚ_[2] Y] [inst_6 : MulAction G Y]
+    {t : TateToHodge.Mon.Focus ι X} {f : TateToHodge.Mon.Frame G Y U} (a : L.Present t f) (i : ι) {e : Module.Dual ℂ U}
+    {v : Y} (u : f.Integral e v) (F : TateToHodge.Mon.Subbundle t f),
+    TateToHodge.Mon.Eligible i F → ∃ A, Nonempty (TateToHodge.Mon.Comparison A F u)
+structure TateToHodge.Mon.Comparison {ι X G Y U : Type} [TopologicalSpace X] [Group G] [AddCommGroup U] [Module ℂ U]
+  [AddCommGroup Y] [Module ℚ_[2] Y] [MulAction G Y] {t : TateToHodge.Mon.Focus ι X} {f : TateToHodge.Mon.Frame G Y U}
+  {i : ι} {L : TateToHodge.Mon.Systems} {a : L.Present t f} (A : TateToHodge.Mon.Approximation a i)
+  (F : TateToHodge.Mon.Subbundle t f) {e : Module.Dual ℂ U} {v : Y} (u : f.Integral e v) : Type
+number of parameters: 22
+fields:
+  TateToHodge.Mon.Comparison.germ : TateToHodge.Mon.Germ A.B F
+  TateToHodge.Mon.Comparison.bound : ℕ → ℕ → ℝ
+  TateToHodge.Mon.Comparison.span : A.s.Estimate f.dy f.hodge (TateToHodge.Augment.Row.z u, 1)
+  TateToHodge.Mon.Comparison.calculus : Transcendental (↥TateToHodge.kbar) (t.a t.x i) →
+      TateToHodge.GenericFrame.SplitEquation (fun z => ↑z) (F ∘ TateToHodge.Mon.Chart.graph A.B) →
+        (TateToHodge.GenericFrame.Transverse fun z =>
+            TateToHodge.GenericFrame.step (F (TateToHodge.Mon.Chart.graph A.B z))) →
+          self.germ.variation.active A.B.base.x =
+              TateToHodge.MovingKernel.proj (LinearMap.ker (TateToHodge.Augment.Row.eval f.b e)) →
+            (∀ (j : Fin (2 * f.hodge.depth + 1)),
+                self.germ.variation.dormant A.B.base.x j =
+                  TateToHodge.MovingKernel.proj (f.hodge.Fplus (TateToHodge.Mon.level f.hodge.depth j))) →
+              (A.s.data u f.hodge ⋯ self.germ.variation self.bound).A2
+                (TateToHodge.Mon.Sequence.returnData u f.hodge ⋯ self.germ.variation self.bound A.returns)
+constructor:
+  TateToHodge.Mon.Comparison.mk {ι X G Y U : Type} [TopologicalSpace X] [Group G] [AddCommGroup U] [Module ℂ U]
+    [AddCommGroup Y] [Module ℚ_[2] Y] [MulAction G Y] {t : TateToHodge.Mon.Focus ι X} {f : TateToHodge.Mon.Frame G Y U}
+    {i : ι} {L : TateToHodge.Mon.Systems} {a : L.Present t f} {A : TateToHodge.Mon.Approximation a i}
+    {F : TateToHodge.Mon.Subbundle t f} {e : Module.Dual ℂ U} {v : Y} {u : f.Integral e v}
+    (germ : TateToHodge.Mon.Germ A.B F) (bound : ℕ → ℕ → ℝ)
+    (span : A.s.Estimate f.dy f.hodge (TateToHodge.Augment.Row.z u, 1))
+    (calculus :
+      Transcendental (↥TateToHodge.kbar) (t.a t.x i) →
+        TateToHodge.GenericFrame.SplitEquation (fun z => ↑z) (F ∘ TateToHodge.Mon.Chart.graph A.B) →
+          (TateToHodge.GenericFrame.Transverse fun z =>
+              TateToHodge.GenericFrame.step (F (TateToHodge.Mon.Chart.graph A.B z))) →
+            germ.variation.active A.B.base.x =
+                TateToHodge.MovingKernel.proj (LinearMap.ker (TateToHodge.Augment.Row.eval f.b e)) →
+              (∀ (j : Fin (2 * f.hodge.depth + 1)),
+                  germ.variation.dormant A.B.base.x j =
+                    TateToHodge.MovingKernel.proj (f.hodge.Fplus (TateToHodge.Mon.level f.hodge.depth j))) →
+                (A.s.data u f.hodge span germ.variation bound).A2
+                  (TateToHodge.Mon.Sequence.returnData u f.hodge span germ.variation bound A.returns)) :
+    TateToHodge.Mon.Comparison A F u
+structure TateToHodge.Mon.Systems : Type 2
+number of parameters: 0
+fields:
+  TateToHodge.Mon.Systems.Present : {ι X G Y U : Type} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : Group G] →
+          [inst_2 : AddCommGroup U] →
+            [inst_3 : Module ℂ U] →
+              [inst_4 : AddCommGroup Y] →
+                [inst_5 : Module ℚ_[2] Y] →
+                  [inst_6 : MulAction G Y] → TateToHodge.Mon.Focus ι X → TateToHodge.Mon.Frame G Y U → Type 1
+  TateToHodge.Mon.Systems.Realizes : {ι X G Y U : Type} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : Group G] →
+          [inst_2 : AddCommGroup U] →
+            [inst_3 : Module ℂ U] →
+              [inst_4 : AddCommGroup Y] →
+                [inst_5 : Module ℚ_[2] Y] →
+                  [inst_6 : MulAction G Y] →
+                    {t : TateToHodge.Mon.Focus ι X} →
+                      {f : TateToHodge.Mon.Frame G Y U} →
+                        self.Present t f →
+                          (B : TateToHodge.Mon.Base t f) →
+                            TateToHodge.Mon.Sequence G → ℕ → (Z : TateToHodge.Mon.Component t f B) → Z.Z → Prop
+constructor:
+  TateToHodge.Mon.Systems.mk
+    (Present :
+      {ι X G Y U : Type} →
+        [inst : TopologicalSpace X] →
+          [inst_1 : Group G] →
+            [inst_2 : AddCommGroup U] →
+              [inst_3 : Module ℂ U] →
+                [inst_4 : AddCommGroup Y] →
+                  [inst_5 : Module ℚ_[2] Y] →
+                    [inst_6 : MulAction G Y] → TateToHodge.Mon.Focus ι X → TateToHodge.Mon.Frame G Y U → Type 1)
+    (Realizes :
+      {ι X G Y U : Type} →
+        [inst : TopologicalSpace X] →
+          [inst_1 : Group G] →
+            [inst_2 : AddCommGroup U] →
+              [inst_3 : Module ℂ U] →
+                [inst_4 : AddCommGroup Y] →
+                  [inst_5 : Module ℚ_[2] Y] →
+                    [inst_6 : MulAction G Y] →
+                      {t : TateToHodge.Mon.Focus ι X} →
+                        {f : TateToHodge.Mon.Frame G Y U} →
+                          Present t f →
+                            (B : TateToHodge.Mon.Base t f) →
+                              TateToHodge.Mon.Sequence G → ℕ → (Z : TateToHodge.Mon.Component t f B) → Z.Z → Prop) :
+    TateToHodge.Mon.Systems
+def TateToHodge.Geometry.SpreadingOut : Prop :=
+∀ (X : TateToHodge.Geometry.Variety ℂ), Nonempty (TateToHodge.Geometry.Spread X)
+def TateToHodge.Geometry.Variations : {p : ℕ} → TateToHodge.Mon.Systems → TateToHodge.Geometry.Theory p → Prop :=
+fun {p} L t =>
+  ∀ {X : TateToHodge.Geometry.Variety ℂ} (s : TateToHodge.Geometry.Spread X),
+    ∃ l, TateToHodge.Geometry.VariationTheorems L l
+structure TateToHodge.Geometry.VariationTheorems {p : ℕ} {X : TateToHodge.Geometry.Variety ℂ}
+  {t : TateToHodge.Geometry.Theory p} {s : TateToHodge.Geometry.Spread X} (L : TateToHodge.Mon.Systems)
+  (l : TateToHodge.Geometry.LocalSystem t s) : Prop
+number of parameters: 6
+fields:
+  TateToHodge.Geometry.VariationTheorems.relative : Nonempty (TateToHodge.Geometry.Relative L l)
+  TateToHodge.Geometry.VariationTheorems.cdk : TateToHodge.CDK.Algebraicity l
+  TateToHodge.Geometry.VariationTheorems.etale : TateToHodge.Geometry.EtaleDescent l
+  TateToHodge.Geometry.VariationTheorems.resolution : TateToHodge.Geometry.Resolution l
+  TateToHodge.Geometry.VariationTheorems.invariant : TateToHodge.Geometry.InvariantCycles l
+constructor:
+  TateToHodge.Geometry.VariationTheorems.mk {p : ℕ} {X : TateToHodge.Geometry.Variety ℂ}
+    {t : TateToHodge.Geometry.Theory p} {s : TateToHodge.Geometry.Spread X} {L : TateToHodge.Mon.Systems}
+    {l : TateToHodge.Geometry.LocalSystem t s} (relative : Nonempty (TateToHodge.Geometry.Relative L l))
+    (cdk : TateToHodge.CDK.Algebraicity l) (etale : TateToHodge.Geometry.EtaleDescent l)
+    (resolution : TateToHodge.Geometry.Resolution l) (invariant : TateToHodge.Geometry.InvariantCycles l) :
+    TateToHodge.Geometry.VariationTheorems L l
+def TateToHodge.Geometry.ConstantTheory : {p : ℕ} → TateToHodge.Mon.Systems → TateToHodge.Geometry.Theory p → Prop :=
+fun {p} L t =>
+  ∀ {X : TateToHodge.Geometry.Variety ℂ} (M : TateToHodge.Geometry.Model X),
+    Nonempty (TateToHodge.Geometry.ConstantCohomology L t M)
+structure TateToHodge.Geometry.Semisimplicity {p : ℕ} (t : TateToHodge.Geometry.Theory p) : Prop
+number of parameters: 2
+fields:
+  TateToHodge.Geometry.Semisimplicity.morphism : ∀ {X Y : TateToHodge.Geometry.Variety ℂ} (i : X.hom Y),
+      TateToHodge.Geometry.Filtered t (TateToHodge.Geometry.Variety.pullbackBetti (2 * p) i)
+  TateToHodge.Geometry.Semisimplicity.split : ∀ {X Y : TateToHodge.Geometry.Variety ℂ}
+      (f : TateToHodge.Geometry.B p X →ₗ[ℚ] TateToHodge.Geometry.B p Y),
+      TateToHodge.Geometry.Filtered t f →
+        ∃ g, TateToHodge.Geometry.Filtered t g ∧ ∀ (x : TateToHodge.Geometry.B p X), f (g (f x)) = f x
+constructor:
+  TateToHodge.Geometry.Semisimplicity.mk {p : ℕ} {t : TateToHodge.Geometry.Theory p}
+    (morphism :
+      ∀ {X Y : TateToHodge.Geometry.Variety ℂ} (i : X.hom Y),
+        TateToHodge.Geometry.Filtered t (TateToHodge.Geometry.Variety.pullbackBetti (2 * p) i))
+    (split :
+      ∀ {X Y : TateToHodge.Geometry.Variety ℂ} (f : TateToHodge.Geometry.B p X →ₗ[ℚ] TateToHodge.Geometry.B p Y),
+        TateToHodge.Geometry.Filtered t f →
+          ∃ g, TateToHodge.Geometry.Filtered t g ∧ ∀ (x : TateToHodge.Geometry.B p X), f (g (f x)) = f x) :
+    TateToHodge.Geometry.Semisimplicity t
+def TateToHodge.Geometry.NumberFieldDescent : Prop :=
+∀ (Y : TateToHodge.Geometry.Variety ↥TateToHodge.kbar),
+  Nonempty (TateToHodge.Geometry.Model (Y.baseChange (algebraMap ↥TateToHodge.kbar ℂ)))
+def TateToHodge.CDK.SmoothLoci : Prop :=
+∀ {n : ℕ} (Y : Set (Fin n → ℂ)), TateToHodge.CDK.Algebraic Y → Nonempty (TateToHodge.CDK.SmoothAtlas Y)
+structure TateToHodge.Geometry.Theory (p : ℕ) : Type 1
+number of parameters: 1
+fields:
+  TateToHodge.Geometry.Theory.deRham : (X : TateToHodge.Geometry.Variety ℂ) → TateToHodge.DeRham.Realization X (2 * p)
+  TateToHodge.Geometry.Theory.prime : (X : TateToHodge.Geometry.Variety ℂ) →
+      ↑(X.PrimeCycle p) → TateToHodge.Geometry.B p X
+  TateToHodge.Geometry.Theory.support : ∀ (X : TateToHodge.Geometry.Variety ℂ) (z : ↑(X.PrimeCycle p)),
+      Submodule.span ℚ {self.prime X z} = TateToHodge.Geometry.Variety.supported z
+  TateToHodge.Geometry.Theory.base : {X : TateToHodge.Geometry.Variety ℂ} →
+      (M : TateToHodge.Geometry.Model X) → M.Y.Cycle p →ₗ[ℤ] X.Cycle p
+  TateToHodge.Geometry.Theory.principal : ∀ (X : TateToHodge.Geometry.Variety ℂ) (c : X.Cycle p),
+      TateToHodge.Geometry.Variety.Principal c → (TateToHodge.Geometry.Variety.classMap (self.prime X)) c = 0
+  TateToHodge.Geometry.Theory.flat : ∀ {X : TateToHodge.Geometry.Variety ℂ} (M : TateToHodge.Geometry.Model X),
+      ∀ c ∈ M.Y.rationalEquivalence p, (self.base M) c ∈ X.rationalEquivalence p
+  TateToHodge.Geometry.Theory.pullChow : {X Y : TateToHodge.Geometry.Variety ℂ} → X.hom Y → Y.Chow p →ₗ[ℤ] X.Chow p
+  TateToHodge.Geometry.Theory.functorial : ∀ {X Y : TateToHodge.Geometry.Variety ℂ} (i : X.hom Y) (c : Y.Cycle p)
+      (d : X.Cycle p),
+      (X.rationalEquivalence p).mkQ d = (self.pullChow i) ((Y.rationalEquivalence p).mkQ c) →
+        (TateToHodge.Geometry.Variety.pullbackBetti (2 * p) i)
+            ((TateToHodge.Geometry.Variety.classMap (self.prime Y)) c) =
+          (TateToHodge.Geometry.Variety.classMap (self.prime X)) d
+  TateToHodge.Geometry.Theory.hodge_prime : ∀ (X : TateToHodge.Geometry.Variety ℂ) (z : ↑(X.PrimeCycle p)),
+      1 ⊗ₜ[ℚ] self.prime X z ∈ (self.deRham X).F ↑p
+  TateToHodge.Geometry.Theory.rho : {X : TateToHodge.Geometry.Variety ℂ} →
+      (M : TateToHodge.Geometry.Model X) →
+        M.Γ →* TateToHodge.Geometry.V p X ≃ₗ[TateToHodge.Geometry.Dyadic] TateToHodge.Geometry.V p X
+  TateToHodge.Geometry.Theory.cycle_fixed : ∀ {X : TateToHodge.Geometry.Variety ℂ} (M : TateToHodge.Geometry.Model X)
+      (σ : M.Γ) (z : M.Y.Cycle p),
+      ((self.rho M) σ)
+          ((TateToHodge.Geometry.scalar p X)
+            ((TateToHodge.Geometry.Variety.classMap (self.prime X)) ((self.base M) z))) =
+        (TateToHodge.Geometry.scalar p X) ((TateToHodge.Geometry.Variety.classMap (self.prime X)) ((self.base M) z))
+  TateToHodge.Geometry.Theory.restriction : ∀ {X : TateToHodge.Geometry.Variety ℂ} (M : TateToHodge.Geometry.Model X)
+      (D : IntermediateField M.E TateToHodge.Geometry.Ω) (h : FiniteDimensional M.E ↥D) (σ : (M.extend D h).Γ),
+      (self.rho (M.extend D h)) σ = (self.rho M) ↑(D.fixingSubgroupEquiv.symm σ)
+constructor:
+  TateToHodge.Geometry.Theory.mk {p : ℕ}
+    (deRham : (X : TateToHodge.Geometry.Variety ℂ) → TateToHodge.DeRham.Realization X (2 * p))
+    (prime : (X : TateToHodge.Geometry.Variety ℂ) → ↑(X.PrimeCycle p) → TateToHodge.Geometry.B p X)
+    (support :
+      ∀ (X : TateToHodge.Geometry.Variety ℂ) (z : ↑(X.PrimeCycle p)),
+        Submodule.span ℚ {prime X z} = TateToHodge.Geometry.Variety.supported z)
+    (base : {X : TateToHodge.Geometry.Variety ℂ} → (M : TateToHodge.Geometry.Model X) → M.Y.Cycle p →ₗ[ℤ] X.Cycle p)
+    (principal :
+      ∀ (X : TateToHodge.Geometry.Variety ℂ) (c : X.Cycle p),
+        TateToHodge.Geometry.Variety.Principal c → (TateToHodge.Geometry.Variety.classMap (prime X)) c = 0)
+    (flat :
+      ∀ {X : TateToHodge.Geometry.Variety ℂ} (M : TateToHodge.Geometry.Model X),
+        ∀ c ∈ M.Y.rationalEquivalence p, (base M) c ∈ X.rationalEquivalence p)
+    (pullChow : {X Y : TateToHodge.Geometry.Variety ℂ} → X.hom Y → Y.Chow p →ₗ[ℤ] X.Chow p)
+    (functorial :
+      ∀ {X Y : TateToHodge.Geometry.Variety ℂ} (i : X.hom Y) (c : Y.Cycle p) (d : X.Cycle p),
+        (X.rationalEquivalence p).mkQ d = (pullChow i) ((Y.rationalEquivalence p).mkQ c) →
+          (TateToHodge.Geometry.Variety.pullbackBetti (2 * p) i) ((TateToHodge.Geometry.Variety.classMap (prime Y)) c) =
+            (TateToHodge.Geometry.Variety.classMap (prime X)) d)
+    (hodge_prime : ∀ (X : TateToHodge.Geometry.Variety ℂ) (z : ↑(X.PrimeCycle p)), 1 ⊗ₜ[ℚ] prime X z ∈ (deRham X).F ↑p)
+    (rho :
+      {X : TateToHodge.Geometry.Variety ℂ} →
+        (M : TateToHodge.Geometry.Model X) →
+          M.Γ →* TateToHodge.Geometry.V p X ≃ₗ[TateToHodge.Geometry.Dyadic] TateToHodge.Geometry.V p X)
+    (cycle_fixed :
+      ∀ {X : TateToHodge.Geometry.Variety ℂ} (M : TateToHodge.Geometry.Model X) (σ : M.Γ) (z : M.Y.Cycle p),
+        ((rho M) σ)
+            ((TateToHodge.Geometry.scalar p X) ((TateToHodge.Geometry.Variety.classMap (prime X)) ((base M) z))) =
+          (TateToHodge.Geometry.scalar p X) ((TateToHodge.Geometry.Variety.classMap (prime X)) ((base M) z)))
+    (restriction :
+      ∀ {X : TateToHodge.Geometry.Variety ℂ} (M : TateToHodge.Geometry.Model X)
+        (D : IntermediateField M.E TateToHodge.Geometry.Ω) (h : FiniteDimensional M.E ↥D) (σ : (M.extend D h).Γ),
+        (rho (M.extend D h)) σ = (rho M) ↑(D.fixingSubgroupEquiv.symm σ)) :
+    TateToHodge.Geometry.Theory p
+structure TateToHodge.Etale.Classes (p : ℕ) : Type 2
+number of parameters: 1
+fields:
+  TateToHodge.Etale.Classes.cl : {K : Type} →
+      [inst : Field K] →
+        [inst_1 : CharZero K] →
+          [inst_2 : FiniteDimensional ℚ K] →
+            [inst_3 : Algebra K TateToHodge.Geometry.Ω] →
+              (Y : TateToHodge.Geometry.Variety K) → Y.Cycle p →ₗ[ℤ] TateToHodge.Etale.H Y p
+constructor:
+  TateToHodge.Etale.Classes.mk {p : ℕ}
+    (cl :
+      {K : Type} →
+        [inst : Field K] →
+          [inst_1 : CharZero K] →
+            [inst_2 : FiniteDimensional ℚ K] →
+              [inst_3 : Algebra K TateToHodge.Geometry.Ω] →
+                (Y : TateToHodge.Geometry.Variety K) → Y.Cycle p →ₗ[ℤ] TateToHodge.Etale.H Y p) :
+    TateToHodge.Etale.Classes p
+structure TateToHodge.Etale.Comparison {p : ℕ} (t : TateToHodge.Geometry.Theory p) (a : TateToHodge.Etale.Classes p) :
+  Type 2
+number of parameters: 3
+fields:
+  TateToHodge.Etale.Comparison.e : {X : TateToHodge.Geometry.Variety ℂ} →
+      (M : TateToHodge.Geometry.Model X) →
+        TateToHodge.Etale.H M.Y p ≃ₗ[TateToHodge.Geometry.Dyadic] TateToHodge.Geometry.V p X
+  TateToHodge.Etale.Comparison.equivariant : ∀ {X : TateToHodge.Geometry.Variety ℂ} (M : TateToHodge.Geometry.Model X)
+      (σ : M.Γ) (v : TateToHodge.Etale.H M.Y p),
+      (self.e M) (((TateToHodge.Etale.action M.Y p) σ) v) = ((t.rho M) σ) ((self.e M) v)
+  TateToHodge.Etale.Comparison.cycles : ∀ {X : TateToHodge.Geometry.Variety ℂ} (M : TateToHodge.Geometry.Model X)
+      (c : M.Y.Cycle p), (self.e M) ((a.cl M.Y) c) = (t.over M) c
+constructor:
+  TateToHodge.Etale.Comparison.mk {p : ℕ} {t : TateToHodge.Geometry.Theory p} {a : TateToHodge.Etale.Classes p}
+    (e :
+      {X : TateToHodge.Geometry.Variety ℂ} →
+        (M : TateToHodge.Geometry.Model X) →
+          TateToHodge.Etale.H M.Y p ≃ₗ[TateToHodge.Geometry.Dyadic] TateToHodge.Geometry.V p X)
+    (equivariant :
+      ∀ {X : TateToHodge.Geometry.Variety ℂ} (M : TateToHodge.Geometry.Model X) (σ : M.Γ)
+        (v : TateToHodge.Etale.H M.Y p), (e M) (((TateToHodge.Etale.action M.Y p) σ) v) = ((t.rho M) σ) ((e M) v))
+    (cycles :
+      ∀ {X : TateToHodge.Geometry.Variety ℂ} (M : TateToHodge.Geometry.Model X) (c : M.Y.Cycle p),
+        (e M) ((a.cl M.Y) c) = (t.over M) c) :
+    TateToHodge.Etale.Comparison t a
+@[reducible] def TateToHodge.Etale.Comparison.Tate : {p : ℕ} →
+  {t : TateToHodge.Geometry.Theory p} → {a : TateToHodge.Etale.Classes p} → TateToHodge.Etale.Comparison t a → Prop :=
+fun {p} {t} {a} b =>
+  ∀ {K : Type} [inst : Field K] [inst_1 : CharZero K] [inst_2 : FiniteDimensional ℚ K]
+    [inst_3 : Algebra K TateToHodge.Geometry.Ω] (Y : TateToHodge.Geometry.Variety K),
+    Function.Surjective ⇑(TateToHodge.Etale.Comparison.cycle Y b)
